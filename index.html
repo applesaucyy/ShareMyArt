@@ -569,6 +569,7 @@ body{overflow-x:hidden}
     </form>
   </div>
   <div style="margin:16px"><h2>Moderación</h2><div id="modMsg"></div><div style="margin-top:10px"><button class="btn" id="thumbBtn" type="button">Generar miniaturas faltantes</button> <small id="thumbMsg"></small></div>
+  <div style="margin-top:10px"><button class="btn" id="icBtn" type="button">Recargar íconos (img/)</button> <small id="icMsg"></small></div>
     <div style="margin-top:14px;max-width:620px"><h3 style="margin:0 0 6px">Estadísticas <button class="btn" id="statsBtn" type="button" style="padding:4px 12px;font-size:12px">Actualizar</button></h3><div id="admStats"></div></div>
     <div style="margin-top:14px;max-width:520px"><h3 style="margin:0 0 6px">Enviar mensaje a un usuario</h3>
       <select id="admTo" style="width:100%;padding:8px;border-radius:8px"></select>
@@ -1194,7 +1195,7 @@ $('#authBtn').onclick = async () => {
 const ICON = { like: 'img/heart.png', likeOn: 'img/heart-on.png', bell: 'img/bell.png',
   share: 'img/share.png', report: 'img/report.png', nComment: 'img/n-comment.png', nFollow: 'img/n-follow.png', nReply: 'img/n-reply.png', nLike: 'img/n-like.png', nOk: 'img/n-ok.png', nNo: 'img/n-no.png', nAdmin: 'img/n-admin.png' };
 function icon(key, fallback) {
-  return h('img', { class: 'ic-img', src: ICON[key], alt: '', draggable: 'false', onerror: ev => ev.target.replaceWith(document.createTextNode(fallback)) });
+  return h('img', { class: 'ic-img', 'data-ic': key, src: ICON[key], alt: '', draggable: 'false', onerror: ev => ev.target.replaceWith(document.createTextNode(fallback)) });
 }
 /* ----- compartir ----- */
 async function shareWork(w) {
@@ -1461,6 +1462,26 @@ async function genThumbs() {
   btn.disabled = false;
 }
 $('#thumbBtn').addEventListener('click', genThumbs);
+/* Admin: vuelve a descargar SOLO los íconos PNG de img/ (ignora la caché) y los repinta.
+   No toca obras, miniaturas, avatares ni nada más. */
+async function reloadIcons() {
+  const btn = $('#icBtn'), msg = $('#icMsg');
+  if (!isAdmin) return;
+  btn.disabled = true; msg.textContent = 'Recargando…';
+  let ok = 0, fail = 0;
+  const bust = Date.now();
+  await Promise.all(Object.values(ICON).map(async u => {
+    try { const r = await fetch(u, { cache: 'reload' }); r.ok ? ok++ : fail++; } catch (e) { fail++; }
+  }));
+  /* los <img> ya en pantalla: les cambio el src con ?v= para que muestren el nuevo al instante */
+  document.querySelectorAll('img.ic-img[data-ic]').forEach(im => { im.src = ICON[im.dataset.ic] + '?v=' + bust; });
+  /* los que habían caído al emoji (porque el PNG faltaba) se vuelven a pintar */
+  document.querySelectorAll('[data-like]').forEach(paintLike);
+  $('#bellIc').replaceChildren(icon('bell', '🔔'));
+  msg.textContent = 'Listo: ' + ok + ' íconos recargados' + (fail ? ', ' + fail + ' no se encontraron' : '') + '.';
+  btn.disabled = false;
+}
+$('#icBtn').addEventListener('click', reloadIcons);
 let statsOnce = false;
 async function loadStats() {
   const box = $('#admStats'); box.textContent = 'Cargando…';
