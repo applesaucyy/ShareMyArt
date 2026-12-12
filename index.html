@@ -754,27 +754,45 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = s => document.querySelector(s);
 let user = null, isAdmin = false, works = [];
 const BANNER_TXT = document.querySelector('#banner').textContent;
-/* banners: sfwbanner.* y nsfwbanner.* junto a index.html (1500×500). Prueba varias extensiones; si no hay imagen, deja el texto. */
-const BANNER_EXT = ['png', 'jpg', 'jpeg', 'webp'];
-const bannerCache = {};
-function findBanner(name) {
-  if (!bannerCache[name]) bannerCache[name] = new Promise(res => {
-    let i = 0;
-    const next = () => {
-      if (i >= BANNER_EXT.length) return res(null);
-      const src = name + '.' + BANNER_EXT[i++];
-      const im = new Image();
-      im.onload = () => res(src);
-      im.onerror = next;
-      im.src = src;
-    };
-    next();
-  });
-  return bannerCache[name];
+/* Banners aleatorios: carpeta bannersSFW/ con 1.png, 2.png, 3.png… y carpeta bannersNSFW/ con 1.png, 2.png…  (1500×500).
+   Numeración seguida, sin saltos (la búsqueda se detiene en el primer número que no exista).
+   Cada visita elige uno al azar distinto al de la visita anterior. Si la carpeta está vacía usa sfwbanner.* / nsfwbanner.*
+   de la raíz; si tampoco hay, deja el texto. */
+const BANNER_EXT = ['png', 'jpg', 'jpeg', 'webp'], BANNER_DIRS = { sfw: 'bannersSFW/', nsfw: 'bannersNSFW/' }, BANNER_MAX = 50;
+const bannerLists = {}, bannerPick = {};
+const fileExists = src => fetch(src, { method: 'HEAD' }).then(r => r.ok).catch(() => false);
+async function firstExisting(base) {
+  for (const e of BANNER_EXT) if (await fileExists(base + '.' + e)) return base + '.' + e;
+  return null;
+}
+function listBanners(key) {
+  if (!bannerLists[key]) bannerLists[key] = (async () => {
+    const out = [];
+    for (let n = 1; n <= BANNER_MAX; n++) {
+      const f = await firstExisting(BANNER_DIRS[key] + n);
+      if (!f) break;
+      out.push(f);
+    }
+    if (!out.length) { const old = await firstExisting(key + 'banner'); if (old) out.push(old); }
+    return out;
+  })();
+  return bannerLists[key];
+}
+async function pickBanner(key) {
+  if (key in bannerPick) return bannerPick[key];            // ya elegido en esta visita
+  const list = await listBanners(key);
+  let pick = null;
+  if (list.length) {
+    let last = null; try { last = localStorage.getItem('smaBn_' + key); } catch (e) {}
+    const opts = list.length > 1 ? list.filter(x => x !== last) : list;   // nunca el mismo que la vez anterior
+    pick = opts[Math.floor(Math.random() * opts.length)];
+    try { localStorage.setItem('smaBn_' + key, pick); } catch (e) {}
+  }
+  return (bannerPick[key] = pick);
 }
 async function setBanner(on) {
   const el = document.querySelector('#banner');
-  const src = await findBanner(on ? 'nsfwbanner' : 'sfwbanner');
+  const src = await pickBanner(on ? 'nsfw' : 'sfw');
   if (document.body.classList.contains('nsfwmode') !== on) return; // el modo cambió mientras cargaba
   if (src) {
     const img = document.createElement('img');
