@@ -10,7 +10,7 @@ import sharp from 'sharp';
 const SUPABASE_URL = (process.env.SUPABASE_URL || 'https://rlukylftywvungehsskj.supabase.co').replace(/\/$/, '');
 const SUPABASE_KEY = process.env.SUPABASE_KEY || 'sb_publishable_b9V8bbWS2rnOTlq21lqy5Q_8Tq0LdxE'; // clave pública
 const BUCKET = 'art';
-const SITE = (process.env.SITE_URL || 'https://itsbynyko.github.io/share-my-art').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || 'https://sharemyart.app').replace(/\/$/, '');
 const DEFAULT_IMAGE = SITE + '/bannersSFW/1.png'; // imagen para obras NSFW y por si falla una miniatura (cámbiala por una de 1200×630 si quieres)
 const OUT = process.env.OUT_DIR || '.';
 const SITE_NAME = 'Share My Art!';
