@@ -5,323 +5,32 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#7a5cb0">
 <title>Share My Art!</title>
+<meta name="description" content="Sitio gratuito para artistas: sube tu arte, compártelo y descubre a otros artistas. / Free site for artists to share their art.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Share My Art!">
+<meta property="og:title" content="Share My Art!">
+<meta property="og:description" content="Sitio gratuito para artistas: sube tu arte, compártelo y descubre a otros artistas.">
+<meta property="og:image" content="https://sharemyart.app/bannersSFW/1.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Share My Art!">
+<meta name="twitter:description" content="Sitio gratuito para artistas: sube tu arte, compártelo y descubre a otros artistas.">
+<meta name="twitter:image" content="https://sharemyart.app/bannersSFW/1.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}
-body{transition:background .35s}
-body.nsfwmode{background:#150508;color:#ffeeee}
-body.nsfwmode a{color:#ffdcdc}body.nsfwmode a:hover{color:#fff}
-body.nsfwmode .bar{background:rgba(48,8,14,.92);border-color:#b3262e}
-body.nsfwmode .sw,body.nsfwmode .btn,body.nsfwmode .panel,body.nsfwmode .mod-item,body.nsfwmode .panel.rules details{border-color:#b3262e}
-body.nsfwmode .sw{background:#7a1620}
-body.nsfwmode .btn{background:#7a1620}body.nsfwmode .btn:hover{background:#9b1f2c}
-body.nsfwmode .btn.primary{background:#ffe3e3;color:#4a0d14;border-color:#ffe3e3}
-body.nsfwmode .banner{background:#4a0d14;border-color:#b3262e;color:#ffdcdc}
-/* con imagen: proporción 3:1 (1500×500), alto máximo 300px; si la pantalla es muy ancha se recorta arriba y abajo */
-.banner.has-img{height:auto;aspect-ratio:3/1;max-width:900px;max-height:300px;margin-left:auto;margin-right:auto;padding:0;display:block}
-.banner.has-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-body.nsfwmode .tags,body.nsfwmode .empty,body.nsfwmode .cap span{color:#ffcccc}
-body.nsfwmode .card{background:#3a0b11;border-color:#b3262e}
-body.nsfwmode .wrap{background:#2a070c}
-body.nsfwmode .panel,body.nsfwmode .mod-item{background:rgba(48,8,14,.85)}
-body.nsfwmode .panel.rules details{background:rgba(30,4,8,.6)}
-body.nsfwmode .chip{background:#6b1019}
-body.nsfwmode .lb{background:rgba(25,3,6,.93)}
-body.nsfwmode .lbside{background:rgba(40,6,10,.97);border-color:#e03a46}body.nsfwmode .cm-form{background:#2a0609}
-body.nsfwmode .foot,body.nsfwmode .hint{color:#ffcccc}
-
-body{margin:0;background:#7a5cb0;font-family:"Nunito",Verdana,Tahoma,sans-serif;font-size:15px;color:#fbf7ff}
-a{color:#f3eaff;text-decoration:none;cursor:pointer}a:hover{color:#fff;text-decoration:underline}
-button{font:inherit;cursor:pointer}
-.bar{position:sticky;top:12px;z-index:5;margin:12px 16px 0;padding:12px 28px;border-radius:32px;background:rgba(48,26,86,.88);backdrop-filter:blur(8px);border:1px solid #a58bd6;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.logo{font-family:"Fredoka","Nunito",Verdana,sans-serif;font-weight:600;font-size:26px;white-space:nowrap;color:#fff}
-.nav{display:flex;gap:20px;font-size:15px;font-weight:600;white-space:nowrap}
-.search{margin-left:auto;flex:0 1 320px;border:0;border-radius:999px;background:#f6efff;padding:10px 18px;font:inherit;font-size:14px;color:#241038}
-.search::placeholder{color:#5d4676}
-.sw{display:flex;align-items:center;gap:8px;border:1px solid #a58bd6;border-radius:999px;padding:9px 16px;font-size:14px;color:#fff;white-space:nowrap;cursor:pointer}
-.btn{border:1px solid #a58bd6;border-radius:999px;background:#5b3f94;color:#fff;padding:9px 16px;font-size:13px}
-.btn:hover{background:#6d4eae}
-.btn.primary{background:#f6efff;color:#2b1850;border-color:#f6efff;font-weight:bold}
-.btn.danger{background:#8b2f4a;border-color:#c46a85}
-.btn:disabled{opacity:.5;cursor:default}
-.view{display:none}.view.on{display:block}
-.banner{margin:16px;height:150px;overflow:hidden;border:1px solid #a58bd6;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#634694;color:#f0e5ff;text-align:center;padding:12px}
-.tags{margin:0 16px 14px;color:#f0e5ff}
-.tags a{margin-right:10px;display:inline-block}
-.tags a.on{font-weight:bold;text-decoration:underline;color:#fff}
-.feed{--cols:6;display:flex;gap:10px;align-items:flex-start;margin:0 16px 40px}
-.fcol{flex:1 1 0;min-width:0}
-.profres{margin:0 16px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.profres .lbl{width:100%;font-weight:bold;color:#f0e5ff}
-.pres{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;background:#8a6dc2;border:1px solid #a58bd6;border-radius:999px;color:#fff;max-width:100%}
-.pres:hover{background:#9a7dd2;text-decoration:none}
-.pres .av{width:44px;height:44px;font-size:18px;border:2px solid #7a5cb0;flex:none}
-.pres .nm{display:flex;flex-direction:column;line-height:1.25;min-width:0}
-.pres .nm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pres .nm span{font-size:11px;color:#f0e5ff}
-body.nsfwmode .pres{background:#3a0b11;border-color:#b3262e}
-body.nsfwmode .pres .av{border-color:#150508}
-body.nsfwmode .profres .lbl{color:#ffcccc}
-.card{break-inside:avoid;margin-bottom:10px;background:#8a6dc2;border:1px solid #a58bd6;border-radius:4px;padding:4px}
-.wrap{position:relative;overflow:hidden;border-radius:2px;background:#634694}
-.art{display:block;width:100%;height:auto;border-radius:2px}
-.art:not(.ok){aspect-ratio:3/4}
-.nsfw{filter:blur(18px);transform:scale(1.1)}
-.tag{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:12px;text-shadow:0 0 4px #000}
-.cap{display:flex;flex-direction:column;padding:5px 2px 2px;gap:2px}
-.cap .t{font-weight:bold;word-break:break-word}
-.cap span{font-size:11px;color:#f0e5ff}
-.acts{display:flex;gap:10px;align-items:center;margin-top:2px}
-.ic{background:none;border:0;color:#f0e5ff;padding:0;font-size:15px}
-.empty{margin:30px 16px;text-align:center;color:#f0e5ff}
-.panel{max-width:620px;margin:24px auto;padding:22px;background:rgba(48,26,86,.7);border:1px solid #a58bd6;border-radius:12px}
-.panel h2{margin:0 0 12px}
-.panel label{display:block;margin:12px 0 4px}
-.panel input[type=text],.panel input[type=email],.panel input[type=password],.panel input[type=file]{width:100%;padding:10px 12px;border-radius:8px;border:0;background:#f6efff;color:#241038;font:inherit}
-.panel .row{display:flex;gap:16px;margin:12px 0}
-.panel .row label{margin:0;display:flex;gap:6px;align-items:center}
-.panel .chk{display:flex;gap:8px;align-items:flex-start;margin:14px 0}
-.panel ul{padding-left:18px;line-height:1.6}
-.names{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.names span{border:1px solid #a58bd6;border-radius:999px;padding:5px 13px;background:rgba(36,16,56,.5);font-size:14px}
-body.nsfwmode .names span{border-color:#b3262e;background:rgba(30,4,8,.6)}
-/* DONADORES: galería de mecenas */
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 18px;margin:16px 0 6px;padding:34px 18px 22px;border-radius:10px;border:1px solid #a58bd6;background:radial-gradient(ellipse at 50% 0,rgba(165,139,214,.22),transparent 65%),rgba(20,8,34,.55);box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
-.fr{position:relative;display:flex;flex-direction:column;align-items:center;transform:rotate(var(--r,0deg));transform-origin:50% -26px}
-.fr .nail{position:absolute;top:-30px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#d8cfe8;box-shadow:0 1px 2px rgba(0,0,0,.6)}
-.fr::before,.fr::after{content:"";position:absolute;top:-26px;left:50%;width:1px;height:34px;background:rgba(240,232,255,.55);transform-origin:50% 0}
-.fr::before{transform:rotate(26deg)}.fr::after{transform:rotate(-26deg)}
-.fr-f{position:relative;width:100%;aspect-ratio:4/5;padding:9px;border-radius:3px;background:var(--fc,#c9a24d);box-shadow:inset 0 0 0 2px rgba(0,0,0,.28),inset 0 0 0 5px rgba(255,255,255,.28),inset 0 0 0 7px rgba(0,0,0,.18),0 12px 20px rgba(0,0,0,.5)}
-.fr-m{height:100%;padding:8px;background:#f3ead8;box-shadow:inset 0 0 0 1px rgba(0,0,0,.3),inset 2px 3px 7px rgba(0,0,0,.35)}
-.fr-a{height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#634694;color:#fff;font-family:'Fredoka','Nunito',sans-serif;font-size:56px;font-weight:600;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
-.fr.link{cursor:pointer;transition:transform .25s ease}
-.fr.link:hover,.fr.link:focus-visible{transform:rotate(0deg) translateY(-4px) scale(1.03);outline:none}
-.fr.link:hover .fr-p b,.fr.link:focus-visible .fr-p b{text-decoration:underline}
-.fr.link:focus-visible .fr-f{box-shadow:0 0 0 3px #fff,0 12px 20px rgba(0,0,0,.5)}
-.fr-a img{width:100%;height:100%;object-fit:cover;display:block}
-.fr-n{position:absolute;top:-12px;right:-12px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Fredoka','Nunito',sans-serif;font-weight:600;font-size:16px;color:#2a1448;background:var(--fc,#c9a24d);border:2px solid #fff6;box-shadow:0 3px 6px rgba(0,0,0,.45);transform:rotate(8deg)}
-.fr-p{width:90%;margin-top:14px;padding:7px 8px 8px;text-align:center;background:#f3ead8;color:#2a1448;border:1px solid #b9a77f;border-radius:2px;box-shadow:0 3px 6px rgba(0,0,0,.45)}
-.fr-p b{display:block;font-family:'Fredoka','Nunito',sans-serif;font-size:16px;font-weight:600;line-height:1.15;overflow-wrap:anywhere}
-.fr-p span{display:block;margin-top:3px;font-size:12px;letter-spacing:.4px;text-transform:uppercase;font-weight:800;color:#6a4a9c}
-.fr.g1{--fc:#c9a24d;--r:-1.5deg}
-.fr.g1 .fr-f{box-shadow:inset 0 0 0 2px rgba(0,0,0,.28),inset 0 0 0 5px rgba(255,255,255,.3),inset 0 0 0 7px rgba(0,0,0,.18),0 0 0 3px #7a5a1e,0 0 22px rgba(255,212,94,.35),0 12px 20px rgba(0,0,0,.5)}
-.fr.g2{--fc:#aeb5c8;--r:1.2deg}
-.fr.g3{--r:-.8deg;--fc:transparent}
-.fr.g3 .fr-f{background:transparent;box-shadow:none;border:2px dashed #a58bd6}
-.fr.g3 .fr-m{background:rgba(243,234,216,.06);box-shadow:none}
-.fr.g3 .fr-a{background:transparent;color:#a58bd6;font-size:15px;font-weight:700;text-align:center;padding:8px;box-shadow:none;line-height:1.3}
-.fr.g3 .fr-n{background:#241038;color:#a58bd6;border:2px dashed #a58bd6;box-shadow:none}
-.fr.g3 .fr-p{background:transparent;color:inherit;border:1px dashed #a58bd6;box-shadow:none}
-.fr.g3 .fr-p span{color:#a58bd6}
-body.nsfwmode .gal{border-color:#b3262e;background:radial-gradient(ellipse at 50% 0,rgba(179,38,46,.25),transparent 65%),rgba(20,4,8,.6)}
-body.nsfwmode .fr.g3 .fr-f,body.nsfwmode .fr.g3 .fr-p,body.nsfwmode .fr.g3 .fr-n{border-color:#b3262e}
-@media (max-width:600px){.gal{grid-template-columns:1fr;gap:34px;padding:34px 40px 22px}.fr{max-width:230px;width:100%;margin:0 auto}}
-.panel.rules{max-width:760px}.panel.rules h3{margin:20px 0 6px}.panel.rules p{line-height:1.6}
-.panel.rules details{border:1px solid #a58bd6;border-radius:8px;padding:8px 14px;margin:8px 0;background:rgba(36,16,56,.5)}
-.panel.rules summary{cursor:pointer;font-weight:bold;padding:4px 0}
-
-.preview{max-width:100%;max-height:260px;margin-top:10px;border-radius:6px;display:none}
-.modal{position:fixed;inset:0;background:rgba(20,8,40,.75);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
-.modal.on{display:flex}
-.modal .panel{margin:0;width:100%;max-width:420px}
-.modal .btns{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#241038;border:1px solid #a58bd6;padding:12px 18px;border-radius:12px;z-index:50;max-width:90vw;display:none}
-.mod-item{display:flex;gap:14px;background:rgba(48,26,86,.7);border:1px solid #a58bd6;border-radius:8px;padding:10px;margin:0 16px 10px}
-.mod-item img{width:120px;height:120px;object-fit:cover;border-radius:6px;flex:none}
-.mod-item .info{flex:1;min-width:0}
-.mod-item .info div{margin-bottom:4px;word-break:break-word}
-.mod-item .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.badge{display:inline-block;background:#f6efff;color:#2b1850;border-radius:999px;padding:1px 8px;font-size:11px;margin-right:6px}
-.feed .wrap{cursor:zoom-in}
-.foot{text-align:center;padding:28px 16px 44px;color:#d9c8f5;font-size:13px;line-height:1.7}
-.contactbtns{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-.contactbtns a.btn:hover{text-decoration:none}
-.note{background:rgba(255,255,255,.1);border-radius:8px;padding:10px 14px;margin:10px 0}
-.hint{display:block;color:#d9c8f5;font-size:12px;margin:3px 0 0}
-.chip{display:inline-flex;align-items:center;gap:6px;background:#3b2468;color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;margin:6px 6px 0 0}
-.chip button{background:none;border:0;color:#f3eaff;padding:0;font-size:15px;line-height:1}
-.tagedit{display:flex;flex-wrap:wrap;align-items:center}
-.tagedit input{margin-top:6px;width:110px;border:0;border-radius:999px;padding:5px 12px;background:#f6efff;color:#241038;font:inherit;font-size:13px}
-.lb{position:fixed;inset:0;z-index:40;background:rgba(20,8,40,.92);backdrop-filter:blur(6px);display:none;flex-direction:row-reverse}
-.lb.on{display:flex}
-.lbstage{position:relative;flex:1;min-width:0;display:flex;align-items:center;justify-content:center;padding:20px 84px}
-.lbstage img{max-width:100%;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);border-radius:6px;object-fit:contain;background:#2b1850}
-.lbside{width:min(440px,38vw);min-width:320px;flex:none;display:flex;flex-direction:column;background:rgba(30,12,52,.97);border-right:1px solid #4a3470}
-.lbscroll{flex:1;overflow-y:auto;padding:20px}
-.cm-h{font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#d9c8f5;margin:18px 0 8px;padding-top:16px;border-top:1px solid #4a3470}
-.cm{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #3a2760}
-.cm .av{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;background:#5a3d9a;font-weight:800}
-.cm-b{min-width:0;flex:1}.cm-n{font-weight:800;font-size:14px;display:flex;align-items:baseline;gap:6px}.cm-n a{cursor:pointer}
-.cm-t{color:#bba8e0;font-size:12px;font-weight:400}.cm-x{margin-left:auto;background:none;border:0;color:#bba8e0;cursor:pointer;font-size:14px;padding:0 4px}.cm-x:hover{color:#ff7b8f}
-.cm-txt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.4;margin-top:2px}
-.cm-empty{border:1px dashed #5a4288;border-radius:12px;padding:18px;text-align:center;color:#bba8e0;font-size:14px}
-.cm-form{display:flex;gap:8px;align-items:flex-end;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #4a3470;background:#1e0c34}
-.cm-form textarea{flex:1;resize:none;max-height:120px;border-radius:18px;padding:10px 14px;border:1px solid #5a4288;background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:15px;line-height:1.3}
-.cm-form textarea:disabled{opacity:.6}
-.cm-kids{margin-left:22px;border-left:2px solid #4a3470;padding-left:10px}
-.cm-reply .av{width:30px;height:30px;font-size:13px}.cm-reply{padding:8px 0}
-.cm-act{background:none;border:0;color:#bba8e0;font-size:12px;font-weight:700;cursor:pointer;padding:4px 0;margin-top:2px}.cm-act:hover{color:#fff}
-.cm-rep{display:flex;align-items:center;gap:8px;padding:8px 16px;background:#2a1450;border-top:1px solid #4a3470;font-size:13px;color:#d9c8f5}
-.cm-rep[hidden]{display:none}.cm-rep button{margin-left:auto;background:none;border:0;color:#d9c8f5;cursor:pointer;font-size:15px}
-.lb img.blur{filter:blur(30px)}
-.lbn{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:24px}
-.lbn:hover{background:rgba(255,255,255,.28)}
-.lbn.prev{left:16px}.lbn.next{right:16px}
-.lbx{position:absolute;z-index:3;top:16px;right:20px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:18px}
-.lbinfo{padding:0}
-.lbt{font-family:"Fredoka","Nunito",sans-serif;font-size:22px;font-weight:600}
-.lba{color:#d9c8f5;margin:2px 0 4px}
-.lbh{font-size:12px;color:#d9c8f5;margin-top:8px}
-.lbacts{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}.lbacts a.btn:hover{text-decoration:none}
-/* perfiles */
-.pf{max-width:760px;margin:16px auto 0;padding:0 8px}
-.pf-top{aspect-ratio:3/1;max-height:260px;width:100%;border-radius:12px 12px 0 0;background-size:cover;background-position:center;background-repeat:no-repeat}
-.pf-info .bio{white-space:pre-wrap}
-/* editor de perfil (estilo X) */
-#pfModal{align-items:flex-start;overflow-y:auto}
-#pfModal .panel{max-width:600px;padding:0;margin:auto;overflow:hidden}
-.ed-head{display:flex;align-items:center;gap:12px;padding:12px 16px}
-.ed-head h2{margin:0;flex:1;font-size:18px}
-.ed-x{background:none;border:0;color:#fff;font-size:20px;width:34px;height:34px;border-radius:50%}
-.ed-x:hover{background:rgba(255,255,255,.15)}
-.ed-bn{position:relative;aspect-ratio:3/1;background-size:cover;background-position:center}
-.ed-tools{position:absolute;inset:0;display:flex;gap:14px;align-items:center;justify-content:center;background:rgba(20,8,40,.35)}
-.ed-ic{width:44px;height:44px;border-radius:50%;border:0;background:rgba(20,8,40,.72);color:#fff;font-size:18px;cursor:pointer}
-.ed-ic:hover{background:rgba(20,8,40,.9)}
-.ed-av{position:relative;width:96px;height:96px;margin:-48px 0 0 18px}
-.ed-av .av{width:96px;height:96px}
-.ed-av .ed-tools{border-radius:50%;background:rgba(20,8,40,.4)}
-.ed-av .ed-ic{width:38px;height:38px;font-size:16px}
-.ed-body{padding:4px 18px 18px}
-.ed-cnt{float:right;font-size:12px;color:#d9c8f5}
-.panel textarea{width:100%;min-height:92px;resize:vertical;padding:10px 12px;border-radius:8px;border:0;background:#f6efff;color:#241038;font:inherit;line-height:1.4}
-.ed-btnrow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-/* recortador */
-.cr-wrap{position:relative;margin:0 auto;overflow:hidden;border-radius:8px;background:#000;touch-action:none;cursor:grab}
-.cr-wrap:active{cursor:grabbing}
-.cr-wrap canvas{display:block}
-.cr-round{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 999px rgba(20,8,40,.6);pointer-events:none;border:2px solid #fff}
-.cr-z{display:flex;gap:10px;align-items:center;margin-top:14px}
-.cr-z input{flex:1}
-@media (max-width:560px){
-  .panel textarea{font-size:16px}
-  .ed-av{width:80px;height:80px;margin-top:-40px}
-  .ed-av .av{width:80px;height:80px;font-size:32px}
-}
-
-.pf-main{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;padding:0 18px;margin-top:-44px}
-.av{width:96px;height:96px;border-radius:50%;border:4px solid #7a5cb0;object-fit:cover;background:#634694;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800;color:#fff;flex:none}
-body.nsfwmode .av{border-color:#150508}
-.pf-info{padding:8px 18px 14px}
-.pf-info h2{margin:0}.pf-info p{margin:6px 0;line-height:1.5;overflow-wrap:anywhere}
-/* insignias de perfil */
-.pf-badges{display:flex;gap:10px;flex-wrap:wrap;padding:0 18px 18px}
-.bdg{flex:1 1 220px;max-width:330px;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid #a58bd6;background:rgba(36,16,56,.6);color:#fff;text-align:left;font:inherit}
-.bdg-ic{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;background:rgba(0,0,0,.25)}
-.bdg-ic.ph{display:flex;align-items:center;justify-content:center;font-size:20px;color:#d9c8f5}
-.bdg-tx{display:flex;flex-direction:column;min-width:0}
-.bdg-tx b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bdg-tx span{font-size:12px;color:#d9c8f5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bdg.mine,button.bdg{cursor:pointer}
-.bdg.mine:hover,button.bdg:hover{background:rgba(91,63,148,.6)}
-.bdg.add{border-style:dashed;color:#d9c8f5}
-.bdg-plus{width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
-.bd-grid{display:grid;gap:8px;margin-top:12px;max-height:50vh;overflow-y:auto}
-.bdg.pick{max-width:none}
-.bdg.sel{border-color:#f6efff;box-shadow:0 0 0 2px #f6efff}
-@media (max-width:560px){.bdg{flex-basis:100%;max-width:none}}
-.panel select{width:100%;padding:10px 12px;border-radius:8px;border:0;background:#f6efff;color:#241038;font:inherit}
-.th-row{display:flex;align-items:center;gap:10px;margin:6px 0}.th-row span{width:60px}
-.th-row input[type=color]{width:44px;height:34px;border:0;padding:0;background:none;cursor:pointer}
-#v-profile[data-pbtn] #pf .btn{background:var(--pbtn);border-color:var(--pbd,var(--pbtn));color:var(--pbtnt)}
-#v-profile[data-pbtn] #pf .btn:hover{filter:brightness(1.12);text-decoration:none}
-#v-profile[data-pbd] .card,#v-profile[data-pbd] .av,#v-profile[data-pbd] .btn,#v-profile[data-pbd] .bdg{border-color:var(--pbd)}
-.bda-chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.bda-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(36,16,56,.6);border:1px solid #a58bd6;border-radius:999px;padding:4px 6px 4px 12px;font-size:13px}
-.bda-chip button{background:none;border:0;color:#fff;cursor:pointer;width:22px;height:22px;border-radius:50%}
-.bda-chip button:hover{background:rgba(255,255,255,.18)}
-#bdaCat{max-height:46vh;overflow-y:auto;margin-top:10px}
-.panel .cols{display:flex;gap:10px}
-.panel .cols label{margin:0;position:relative;display:inline-block}
-.cols input{position:absolute;opacity:0}
-.cdot{width:30px;height:30px;border-radius:50%;display:block;border:2px solid transparent}
-.cols input:checked+.cdot{border-color:#fff;box-shadow:0 0 0 2px #241038}
-/* ---------- adaptación a tablet y celular ---------- */
-html{-webkit-text-size-adjust:100%}
-body{overflow-x:hidden}
-.nav a{display:inline-block}
-.tags{overflow-wrap:anywhere}
-@media (max-width:1100px){
-  .feed{--cols:4}
-  .nav{order:5;flex-basis:100%;overflow-x:auto;gap:10px;padding-bottom:2px;-webkit-overflow-scrolling:touch}
-  .nav a{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(165,139,214,.5)}
-  .nav a:hover{text-decoration:none}
-}
-@media (max-width:800px){
-  .feed{--cols:3}
-  .bar{padding:12px 18px;gap:14px}
-}
-@media (max-width:560px){
-  .feed{--cols:2;gap:8px;margin:0 8px 28px}
-  .card{margin-bottom:8px}
-  /* barra superior: 3 filas, sin pegarse a la pantalla para no tapar el contenido */
-  .bar{position:static;margin:8px 8px 0;padding:10px 12px;gap:10px;border-radius:22px}
-  .logo{font-size:22px}
-  .sw{margin-left:auto;padding:8px 12px}
-  .btn{padding:9px 14px;min-height:38px}
-  .search{flex-basis:100%;order:3;margin:0;font-size:16px;padding:11px 16px}
-  .nav{order:4}
-  .banner{margin:10px 8px;height:96px;font-size:14px}
-  .banner.has-img{height:auto;max-width:none;max-height:none;margin:10px 8px}
-  .tags{margin:0 8px 12px;white-space:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
-  .empty{margin:24px 12px}
-  /* formularios: 16px evita el zoom automático de iOS al tocar un campo */
-  .panel{margin:12px 10px;padding:16px}
-  .panel input[type=text],.panel input[type=email],.panel input[type=password],.panel input[type=file],.tagedit input{font-size:16px}
-  .panel .row{flex-wrap:wrap;gap:10px}
-  .panel.rules{margin:12px 10px}
-  .modal{padding:10px;align-items:flex-start;overflow-y:auto}
-  .modal .panel{margin:auto;max-height:none}
-  .modal .btns .btn{flex:1 1 auto}
-  .contactbtns .btn{flex:1 1 auto;text-align:center}
-  .toast{bottom:calc(14px + env(safe-area-inset-bottom));width:calc(100vw - 24px);text-align:center}
-  /* moderación */
-  .mod-item{flex-direction:column;margin:0 8px 10px}
-  .mod-item img{width:100%;height:auto;max-height:280px}
-  /* visor: imagen arriba, datos debajo (no se tapan entre sí) */
-  .lb.on{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch}
-  .lbstage{display:block;padding:0;background:#14082a}
-  .lbstage img{display:block;margin:0 auto;max-width:100vw;max-height:68vh;max-height:68dvh;border-radius:0}
-  .lbn{width:42px;height:42px;top:34%;font-size:20px}.lbn.prev{left:6px}.lbn.next{right:6px}
-  .lbx{position:fixed;top:8px;right:10px}
-  .lbside{display:block;width:100%;min-width:0;border:0;background:transparent}
-  .lbscroll{overflow:visible;padding:14px 16px 20px}
-  .cm-dock{position:sticky;bottom:0}.cm-form textarea{font-size:16px}
-  .lbt{font-size:19px}
-  .lbacts .btn{flex:1 1 auto;text-align:center}
-}
-@media (max-width:360px){.logo{font-size:19px}.sw{font-size:13px;padding:7px 10px}}
-
-.ic-img{width:18px;height:18px;object-fit:contain;vertical-align:middle;display:inline-block}.ni .ic-img{width:22px;height:22px}
-.cap .acts{justify-content:flex-end;gap:6px;margin-top:4px}
-.cap .acts .ic{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:4px 8px;border-radius:12px;font-size:22px;font-weight:700;color:#fff;background:none;border:0;box-shadow:none;transition:transform .12s;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.cap .acts .ic:hover{transform:scale(1.15);background:none}
-.cap .acts .ic:active{transform:scale(.95)}
-.cap .acts .ic.lk.on{background:none;color:#ffd3e0}
-.cap .acts .ic-img{width:38px;height:38px}
-.pf-stats{display:flex;gap:22px;flex-wrap:wrap;margin:10px 0 2px}.pf-stats div{font-size:12px;color:#d9c8f5}.pf-stats b{display:block;font-size:20px;color:#fff}
-.stg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
-.stc{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 14px;font-size:12px}.stc b{display:block;font-size:22px}
-.wk{display:grid;grid-template-columns:54px 1fr 90px;gap:8px;align-items:center;font-size:13px;margin:4px 0}.wk i{display:block;height:12px;border-radius:6px;background:#a58bd6;min-width:2px}
-.lk{display:inline-flex;align-items:center;gap:4px;cursor:pointer}.lk.on{color:#ff5c8a}
-#bell{position:relative;padding:9px 13px}
-#bellDot{display:none;position:absolute;top:4px;right:6px;width:10px;height:10px;border-radius:50%;background:#ff3b3b;border:2px solid #301a56}
-.np{display:none;position:fixed;top:84px;right:16px;z-index:45;width:min(380px,92vw);max-height:70vh;overflow:auto;background:#241038;border:1px solid #a58bd6;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.np.on{display:block}.np h3{margin:0;padding:12px 16px;font-size:15px;border-bottom:1px solid #4a3470}
-.ni{display:flex;gap:10px;padding:11px 16px;border-bottom:1px solid #3a2760;font-size:13px;line-height:1.35}.ni.go{cursor:pointer}.ni.go:hover{background:#2f1a4d}
-.ni.new{background:#35205a}.ni .ico{font-size:18px}.ni small{display:block;color:#bba8e0;margin-top:2px}.np .none{padding:18px 16px;color:#bba8e0;font-size:13px}
-</style>
+<link rel="stylesheet" href="assets/css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="assets/js/i18n.js"></script>
+<script defer src="assets/js/core.js"></script>
+<script defer src="templates/artwork.js"></script>
+<script defer src="templates/comments.js"></script>
+<script defer src="assets/js/gallery.js"></script>
+<script defer src="assets/js/sharing.js"></script>
+<script defer src="assets/js/moderation.js"></script>
+<script defer src="assets/js/profiles.js"></script>
+<script defer src="assets/js/viewer.js"></script>
+<script defer src="assets/js/account.js"></script>
+<script defer src="assets/js/main.js"></script>
 </head>
 <body>
 
@@ -336,23 +45,47 @@ body{overflow-x:hidden}
     <a data-go="mod" id="navMod" style="display:none">Moderación</a>
   </nav>
   <input class="search" id="search" type="search" placeholder="Buscar por título, autor o tag..." aria-label="Buscar">
-  <label class="sw"><input type="checkbox" id="nsfwSw"> NSFW</label>
-  <a href="https://ko-fi.com/onlynyko" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:linear-gradient(135deg,#ff5e5b,#ff8a65);color:#fff;font-size:13px;font-weight:bold;white-space:nowrap;border:1px solid #ffb3a7;box-shadow:0 2px 10px rgba(255,94,91,.35);text-decoration:none">☕ Donaciones</a>
-  <button class="btn" id="bell" type="button" style="display:none" aria-label="Notificaciones"><span id="bellIc">🔔</span><span id="bellDot"></span></button>
-  <button class="btn" id="authBtn">Entrar</button>
+  <div class="bar-tools">
+    <div class="bar-actions">
+      <label><input type="checkbox" id="nsfwSw"> NSFW</label>
+      <a class="donate" href="https://ko-fi.com/onlynyko" target="_blank" rel="noopener noreferrer">☕ Donaciones</a>
+      <button id="langBtn" type="button">🌐 EN</button>
+      <button id="authBtn" type="button">Entrar</button>
+    </div>
+    <button class="btn" id="bell" type="button" style="display:none" aria-label="Notificaciones"><span id="bellIc">🔔</span><span id="bellDot"></span></button>
+  </div>
 </header>
 <div class="np" id="notifPanel"><h3>Notificaciones</h3><div id="notifList"></div></div>
 
 <!-- FEED -->
 <section class="view on" id="v-feed">
   <div class="banner" id="banner">Share My Art! — un espacio para que los artistas compartan su trabajo</div>
-  <div class="tags" id="tagBar"></div>
+  <div class="tags" id="tagBar">
+    <div class="tag-heading">
+      <span id="tagTitle">Tags populares:</span>
+      <button class="tag-clear" id="clearTagFilter" type="button" disabled>✕ quitar filtro</button>
+    </div>
+    <div class="tag-list" id="tagList" role="group" aria-labelledby="tagTitle" aria-busy="true">
+      <span class="tag-placeholder" aria-hidden="true"></span><span class="tag-placeholder" aria-hidden="true"></span><span class="tag-placeholder" aria-hidden="true"></span><span class="tag-placeholder" aria-hidden="true"></span><span class="tag-placeholder" aria-hidden="true"></span><span class="tag-placeholder" aria-hidden="true"></span><span class="tag-placeholder" aria-hidden="true"></span>
+      <span class="tag-placeholder" aria-hidden="true"></span><span class="tag-placeholder" aria-hidden="true"></span><span class="tag-placeholder" aria-hidden="true"></span><span class="tag-placeholder" aria-hidden="true"></span><span class="tag-placeholder" aria-hidden="true"></span><span class="tag-placeholder" aria-hidden="true"></span><span class="tag-placeholder" aria-hidden="true"></span>
+    </div>
+  </div>
   <div class="profres" id="profRes" style="display:none"></div>
-  <main class="feed" id="feed"></main>
+  <main class="feed" id="feed" aria-busy="true">
+    <div class="feed-skeleton" aria-hidden="true">
+      <div><div class="skeleton-tile"></div><div class="skeleton-tile"></div></div>
+      <div><div class="skeleton-tile"></div><div class="skeleton-tile"></div></div>
+      <div><div class="skeleton-tile"></div><div class="skeleton-tile"></div></div>
+      <div><div class="skeleton-tile"></div><div class="skeleton-tile"></div></div>
+      <div><div class="skeleton-tile"></div><div class="skeleton-tile"></div></div>
+      <div><div class="skeleton-tile"></div><div class="skeleton-tile"></div></div>
+    </div>
+  </main>
   <div class="empty" id="empty" style="display:none"></div>
+  <div class="tag-exits" id="tagExits" aria-hidden="true" inert></div>
 </section>
 
-<!-- REGLAS -->
+<!-- RULES -->
 <section class="view" id="v-rules">
   <div class="panel rules">
     <h2>Reglas de envío y convivencia</h2>
@@ -423,7 +156,7 @@ body{overflow-x:hidden}
   </div>
 </section>
 
-<!-- SUBIR -->
+<!-- UPLOAD -->
 <section class="view" id="v-upload">
   <div class="panel">
     <h2>Subir Arte</h2>
@@ -448,13 +181,13 @@ body{overflow-x:hidden}
         <label><input type="radio" name="upNsfw" value="0" checked> SFW</label>
         <label><input type="radio" name="upNsfw" value="1"> NSFW +18</label>
       </div>
-      <div class="chk"><input type="checkbox" id="upOk" required><label for="upOk" style="margin:0">Confirmo que la obra es del artista indicado y que no contiene menores ni nada que los aparente.</label></div>
+      <div class="chk"><input type="checkbox" id="upOk" required><label for="upOk">Confirmo que la obra es del artista indicado y que no contiene menores ni nada que los aparente.</label></div>
       <button class="btn primary" id="upBtn" type="submit">Enviar a revisión</button>
     </form>
   </div>
 </section>
 
-<!-- CONTACTO (subir arte para visitantes) -->
+<!-- CONTACT (upload art for visitors) -->
 <section class="view" id="v-credits">
   <div class="panel rules">
     <h2>Agradecimientos</h2>
@@ -491,7 +224,7 @@ body{overflow-x:hidden}
   </div>
 </section>
 
-<!-- PERFIL -->
+<!-- PROFILE -->
 <section class="view" id="v-profile">
   <div class="pf" id="pf"></div>
   <main class="feed" id="pfFeed"></main>
@@ -516,9 +249,9 @@ body{overflow-x:hidden}
   </div>
 </section>
 
-<!-- MODERACION -->
+<!-- MODERATION -->
 <section class="view" id="v-mod">
-  <div class="panel" style="max-width:520px">
+  <div class="panel">
     <h2>Insignias</h2>
     <small class="hint">Da o quita insignias a un usuario. Las de logros también se dan solas.</small>
     <label for="bdaUser">Usuario</label>
@@ -529,14 +262,14 @@ body{overflow-x:hidden}
     <label for="bdaBadge">Insignia a dar</label>
     <select id="bdaBadge"></select>
     <div class="btns"><button type="button" class="btn primary" id="bdaGive">Dar insignia</button></div>
-    <details style="margin-top:14px">
-      <summary style="cursor:pointer;font-weight:bold">Iconos de las insignias</summary>
+    <details class="badge-icon-settings">
+      <summary>Iconos de las insignias</summary>
       <small class="hint">PNG de máximo 30 KB. Toca "Icono" para subir o cambiar el de cada insignia, y el cuadro de color para cambiar el color de su contenedor.</small>
       <div id="bdaCat"></div>
     </details>
     <input type="file" id="bdaFile" accept="image/png" hidden>
   </div>
-  <div class="panel" style="max-width:520px">
+  <div class="panel">
     <h2>Añadir usuario</h2>
     <small class="hint">Crea la cuenta de un artista. Después envíale su correo y contraseña; podrá entrar de inmediato.</small>
     <form id="newUserForm">
@@ -550,10 +283,10 @@ body{overflow-x:hidden}
         <button type="button" class="btn" id="nuGen">Generar contraseña</button>
         <button type="submit" class="btn primary" id="nuSubmit">Crear usuario</button>
       </div>
-      <div id="nuResult" class="hint" style="margin-top:10px"></div>
+      <div id="nuResult" class="hint"></div>
     </form>
   </div>
-  <div class="panel" style="max-width:520px">
+  <div class="panel">
     <h2>Cambiar contraseña de un usuario</h2>
     <small class="hint">Escribe el correo del usuario y la contraseña nueva. Luego envíasela tú.</small>
     <form id="pwForm">
@@ -565,16 +298,29 @@ body{overflow-x:hidden}
         <button type="button" class="btn" id="pwGen">Generar contraseña</button>
         <button type="submit" class="btn primary" id="pwSubmit">Cambiar contraseña</button>
       </div>
-      <div id="pwResult" class="hint" style="margin-top:10px"></div>
+      <div id="pwResult" class="hint"></div>
     </form>
   </div>
-  <div style="margin:16px"><h2>Moderación</h2><div id="modMsg"></div><div style="margin-top:10px"><button class="btn" id="thumbBtn" type="button">Generar miniaturas faltantes</button> <small id="thumbMsg"></small></div>
-  <div style="margin-top:10px"><button class="btn" id="icBtn" type="button">Recargar íconos (img/)</button> <small id="icMsg"></small></div>
-    <div style="margin-top:14px;max-width:620px"><h3 style="margin:0 0 6px">Estadísticas <button class="btn" id="statsBtn" type="button" style="padding:4px 12px;font-size:12px">Actualizar</button></h3><div id="admStats"></div></div>
-    <div style="margin-top:14px;max-width:520px"><h3 style="margin:0 0 6px">Enviar mensaje a un usuario</h3>
-      <select id="admTo" style="width:100%;padding:8px;border-radius:8px"></select>
-      <textarea id="admMsg" maxlength="300" rows="3" placeholder="Mensaje (máx. 300 caracteres)" style="width:100%;margin-top:6px;padding:8px;border-radius:8px"></textarea>
-      <button class="btn" id="admSend" type="button" style="margin-top:6px">Enviar mensaje</button> <small id="admMsgNote"></small></div></div>
+  <div class="mod-tools">
+    <h2>Moderación</h2>
+    <div id="modMsg"></div>
+    <div class="mod-tool-row">
+      <button class="btn" id="thumbBtn" type="button">Generar miniaturas faltantes</button> <small id="thumbMsg"></small>
+    </div>
+    <div class="mod-tool-row">
+      <button class="btn" id="icBtn" type="button">Recargar íconos</button> <small id="icMsg"></small>
+    </div>
+    <div class="mod-tool-section mod-stats">
+      <h3>Estadísticas <button class="btn" id="statsBtn" type="button">Actualizar</button></h3>
+      <div id="admStats"></div>
+    </div>
+    <div class="mod-tool-section">
+      <h3>Enviar mensaje a un usuario</h3>
+      <select id="admTo"></select>
+      <textarea id="admMsg" maxlength="300" rows="3" placeholder="Mensaje (máx. 300 caracteres)"></textarea>
+      <button class="btn" id="admSend" type="button">Enviar mensaje</button> <small id="admMsgNote"></small>
+    </div>
+  </div>
   <div id="modList"></div>
 </section>
 
@@ -590,7 +336,7 @@ body{overflow-x:hidden}
   </div>
 </div>
 
-<!-- Modal editar perfil -->
+<!-- Edit profile modal -->
 <div class="modal" id="pfModal">
   <div class="panel">
     <form id="pfForm">
@@ -635,7 +381,7 @@ body{overflow-x:hidden}
   </div>
 </div>
 
-<!-- Modal login -->
+<!-- Login modal -->
 <div class="modal" id="authModal">
   <div class="panel">
     <h2 id="authTitle">Entrar</h2>
@@ -649,7 +395,7 @@ body{overflow-x:hidden}
         <button type="button" class="btn" id="aCancel">Cerrar</button>
         <button type="submit" class="btn primary" id="aSubmit">Entrar</button>
       </div>
-      <small class="hint" style="margin-top:12px">¿Olvidaste tu contraseña? Pídele a un administrador que te la cambie.</small>
+      <small class="hint">¿Olvidaste tu contraseña? Pídele a un administrador que te la cambie.</small>
     </form>
   </div>
 </div>
@@ -657,8 +403,9 @@ body{overflow-x:hidden}
 <footer class="foot">¿Quieres publicar tu arte? Contáctame por
   <a href="https://x.com/Onlynyko" target="_blank" rel="noopener noreferrer">X (@Onlynyko)</a> o por Discord: <b>onlynyko</b>.</footer>
 
-<!-- Visor de imágenes -->
-<div class="lb" id="lb">
+<!-- Image viewer -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <div class="lb-shade" id="lbShade" aria-hidden="true"></div>
   <button class="lbx" id="lbClose" aria-label="Cerrar">✕</button>
   <div class="lbstage" id="lbStage">
     <button class="lbn prev" id="lbPrev" aria-label="Anterior">❮</button>
@@ -668,8 +415,10 @@ body{overflow-x:hidden}
   <aside class="lbside">
     <div class="lbscroll" id="lbScroll">
       <div class="lbinfo" id="lbInfo"></div>
-      <div class="cm-h" id="cmH"></div>
-      <div id="cmList"></div>
+      <section class="lbcomments" aria-labelledby="cmH">
+        <h3 class="cm-h" id="cmH"></h3>
+        <div class="cm-list" id="cmList"></div>
+      </section>
     </div>
     <div class="cm-dock">
       <div class="cm-rep" id="cmRep" hidden><span id="cmRepTxt"></span><button type="button" id="cmRepX" aria-label="Cancelar">✕</button></div>
@@ -680,7 +429,7 @@ body{overflow-x:hidden}
 
 <div class="toast" id="toast"></div>
 
-<!-- Modal elegir insignia -->
+<!-- Choose badge modal -->
 <div class="modal" id="bdModal">
   <div class="panel">
     <h2>Elegir insignia</h2>
@@ -693,1291 +442,5 @@ body{overflow-x:hidden}
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-/* ====== IDIOMA / LANGUAGE ====== */
-const EN = {"Inicio": "Home", "Reglas": "Rules", "Subir Arte": "Upload art", "Agradecimientos": "Credits", "Mi perfil": "My profile", "Moderación": "Moderation", "Buscar por título, autor o tag...": "Search by title, author or tag...", "Buscar": "Search", "☕ Donaciones": "☕ Donate", "Entrar": "Log in", "Salir": "Log out", "Cerrar": "Close", "Cancelar": "Cancel", "Guardar": "Save", "Quitar": "Remove", "Share My Art! — un espacio para que los artistas compartan su trabajo": "Share My Art! — a space for artists to share their work", "🔞 Modo NSFW +18 — solo contenido para adultos": "🔞 NSFW +18 mode — adult content only", "Imagen": "Image", "JPG, PNG, WebP o GIF. Máx. 15 MB. Mínimo 500 px de lado largo.": "JPG, PNG, WebP or GIF. Max. 15 MB. At least 500 px on the long side.", "Vista previa": "Preview", "Título": "Title", "Autor (tu nombre de artista)": "Author (your artist name)", "Tags (separados por coma)": "Tags (comma-separated)", "De 1 a 8 tags. Cada uno de 2 a 20 caracteres: letras, números, - o _.": "1 to 8 tags. Each 2 to 20 characters: letters, numbers, - or _.", "Red social (opcional)": "Social link (optional)", "Solo se aceptan enlaces de X (Twitter), Instagram o TikTok. Se mostrará con tu obra.": "Only X (Twitter), Instagram or TikTok links are accepted. It will be shown with your artwork.", "Confirmo que la obra es del artista indicado y que no contiene menores ni nada que los aparente.": "I confirm the artwork is by the stated artist and does not contain minors or anything that appears to be a minor.", "Enviar a revisión": "Submit for review", "Subiendo...": "Uploading...", "Por ahora no hay cuentas públicas, para poder ser un": "There are no public accounts for now. To become a", "ARTISTA VERIFICADO": "VERIFIED ARTIST", "por favor escríbeme por cualquiera de estos medios:": "please message me through any of these:", "Discord: onlynyko (copiar)": "Discord: onlynyko (copy)", "Incluye en tu mensaje:": "Include in your message:", "¿Porqué quieres ser Artista Verificado?.": "Why you want to be a Verified Artist.", "Tu": "Your", "nombre de artista.": "artist name.", "Lee las": "Read the", "reglas": "rules", "antes de escribir. Seras contactado a la brevedad para saber si fuiste seleccionado.": "before writing. You will be contacted shortly to let you know if you were selected.", "Contenido para adultos": "Adult content", "Esta opción muestra solo las obras NSFW +18 y oculta las demás. Confirma que tienes 18 años o más y que en tu país es legal ver este contenido.": "This option shows only NSFW +18 works and hides the rest. Confirm that you are 18 or older and that viewing this content is legal in your country.", "Tengo 18 o más": "I am 18 or older", "Editar perfil": "Edit profile", "Cambiar banner": "Change banner", "Ajustar banner": "Adjust banner", "Quitar banner": "Remove banner", "Cambiar foto": "Change photo", "Quitar foto": "Remove photo", "Banner 3:1 (se guarda a 1500×500, máx. 350 KB) · Foto 256×256 (máx. 90 KB). Siempre aptos para todo público.": "Banner 3:1 (saved at 1500×500, max. 350 KB) · Photo 256×256 (max. 90 KB). Always safe for all audiences.", "Nombre de artista": "Artist name", "Descripción": "Description", "Cuéntanos sobre ti…": "Tell us about yourself…", "Color del banner (si no tienes imagen)": "Banner color (if you have no image)", "Colores de tu perfil (solo se ven al entrar a tu perfil)": "Profile colors (only visible on your profile)", "Fondo": "Background", "Bordes": "Borders", "Botones": "Buttons", "Si eliges un fondo muy claro, se oscurece solo para que el texto se lea.": "If you pick a very light background, it darkens automatically so the text stays readable.", "Acceso solo para administración y artistas. Las cuentas las crea un administrador.": "Access for admins and artists only. Accounts are created by an administrator.", "Correo": "Email", "Contraseña": "Password", "¿Olvidaste tu contraseña? Pídele a un administrador que te la cambie.": "Forgot your password? Ask an administrator to change it.", "¿Quieres publicar tu arte? Contáctame por": "Want to post your art? Contact me on", "o por Discord:": "or on Discord:", "Anterior": "Previous", "Siguiente": "Next", "Elegir insignia": "Choose badge", "Sin título": "Untitled", "sin título": "untitled", "por ": "by ", "Por: ": "By: ", "Reportar": "Report", "⚑ Reportar": "⚑ Report", "✕ quitar filtro": "✕ clear filter", "¿Reportar esta obra a moderación?": "Report this artwork to the moderators?", "Gracias, la obra fue reportada.": "Thanks, the artwork was reported.", "Para reportar la obra «": "To report the artwork «", "», escríbeme por X o Discord indicando el motivo.": "», message me on X or Discord with the reason.", "No hay resultados para esa búsqueda.": "No results for that search.", "Aún no hay obras NSFW publicadas.": "No NSFW artworks published yet.", "Aún no hay obras publicadas.": "No artworks published yet.", "No se pudo cargar el feed: ": "Could not load the feed: ", "No se pudo reportar: ": "Could not report: ", "No se pudo subir: ": "Could not upload: ", "Máximo 8 tags.": "Maximum 8 tags.", "Agrega al menos 1 tag.": "Add at least 1 tag.", "El enlace de red social no es válido.": "The social link is not valid.", "El enlace de red social es demasiado largo (máx. 200 caracteres).": "The social link is too long (max. 200 characters).", "El enlace de red social debe empezar con https://": "The social link must start with https://", "El enlace de red social contiene caracteres no permitidos.": "The social link contains invalid characters.", "Solo se aceptan enlaces de X (Twitter), Instagram o TikTok.": "Only X (Twitter), Instagram or TikTok links are accepted.", "Pon el enlace a tu perfil o publicación, no solo al sitio principal.": "Use a link to your profile or post, not just the main site.", "Formato no permitido. Usa JPG, PNG, WebP o GIF.": "Format not allowed. Use JPG, PNG, WebP or GIF.", "La imagen es demasiado grande (máximo 12000 px).": "The image is too large (max. 12000 px).", "La imagen sigue pesando más de 2 MB. Prueba con una más pequeña.": "The image is still over 2 MB. Try a smaller one.", "¡Obra publicada!": "Artwork published!", "¡Listo! Tu obra quedó en revisión y aparecerá cuando sea aprobada.": "Done! Your artwork is under review and will appear once approved.", "Correo o contraseña incorrectos.": "Incorrect email or password.", "Sesión cerrada.": "Logged out.", "Usuario de Discord copiado: onlynyko": "Discord username copied: onlynyko", "Mi usuario de Discord es: onlynyko": "My Discord username is: onlynyko", "No se pudo leer la imagen.": "Could not read the image.", "Arrastra para mover la imagen. ": "Drag to move the image. ", "Este artista aún no tiene obras publicadas.": "This artist has no published artworks yet.", "anónimo": "anonymous", "Quitar tag": "Remove tag", "+ añadir": "+ add", "Cargando...": "Loading..."};
-Object.assign(EN, {"Obras": "Artworks", "Likes recibidos": "Likes received", "Seguidores": "Followers", "Seguir": "Follow", "Siguiendo": "Following", " comentó tu obra «": " commented on your artwork «", " empezó a seguirte.": " started following you.", "Responder": "Reply", "Respondiendo a ": "Replying to ", " respondió a tu comentario en «": " replied to your comment on «", "¿Borrar este comentario y sus respuestas?": "Delete this comment and its replies?", "Compartir": "Share", "Enlace copiado.": "Link copied.", "Copia este enlace:": "Copy this link:", "Obra no encontrada.": "Artwork not found.", "Esta obra es NSFW. Activa el modo NSFW para verla.": "This artwork is NSFW. Turn on NSFW mode to view it.", "Comentarios": "Comments", "Aún no hay comentarios.": "No comments yet.", "Entra a tu cuenta para comentar.": "Log in to comment.", "Escribe un comentario…": "Write a comment…", "Enviar": "Send", "Usuario": "User", "¿Borrar este comentario?": "Delete this comment?", "Cargando…": "Loading…", "No se pudieron cargar los comentarios.": "Could not load comments.", "Borrar": "Delete", "Entra a tu cuenta para dar like.": "Log in to like.", "No tienes notificaciones.": "No notifications.", " le dio like a «": " liked «", "» fue publicada.": "» was published.", "» fue rechazada.": "» was rejected.", "Tu obra «": "Your artwork «", "Razón: ": "Reason: ", "Administración: ": "Admin: ", "Alguien": "Someone", "ahora": "now", "Artistas": "Artists", " obra(s)": " work(s)"});
-Object.assign(EN, {"Reglas de envío y convivencia": "Submission and community rules", "Bienvenido a Share My Art! Para que esto siga siendo un espacio seguro y con buena calidad, cada obra pasa por": "Welcome to Share My Art! To keep this a safe, good-quality space, every artwork goes through", "revisión manual": "manual review", "antes de aparecer. Al enviarme tu arte aceptas estas normas. Intentar saltarse los filtros con tags falsos o descripciones engañosas puede causar que no se vuelva a publicar tu arte.": "before it appears. By sending me your art you accept these rules. Trying to get around the filters with fake tags or misleading descriptions may result in your art not being published again.", "Cómo subir tu arte": "How to upload your art", "Por ahora no hay cuentas públicas: yo apruebo las obras. Si quieres subir arte escríbeme por": "For now there are no public accounts: I approve the artworks myself. If you want to upload art, message me on", "o por Discord (": "or on Discord (", "Pregunta por: \"¿Como puedo ser artista verificado? y con gusto te atendere\".": "Ask: \"How can I become a verified artist?\" and I will gladly help you.", "Seras informado si fuiste aceptado y podras comenzar a subir arte.": "You will be told if you were accepted, and then you can start uploading art.", "1. Conducta y formato": "1. Conduct and format", "Solo arte tuyo.": "Your own art only.", "No subas obras de Pixiv, Twitter, DeviantArt u otros artistas para republicarlas.": "Do not upload works from Pixiv, Twitter, DeviantArt or other artists to repost them.", "Deberas usar tu nombre artístico real": "You must use your real artist name", ": es el que aparecerá como Autor. Suplantar a otros artistas lleva a la lista negra.": ": it is the one that will appear as Author. Impersonating other artists leads to the blacklist.", "Sin contenido de IA.": "No AI content.", "Quedan prohibidas las imágenes generadas con Midjourney, Stable Diffusion, NovelAI o similares.": "Images generated with Midjourney, Stable Diffusion, NovelAI or similar are prohibited.", "Calidad mínima.": "Minimum quality.", "Nada de capturas de pantalla, memes, edits de fotos reales ni fotos oscuras de bocetos. Sube arte digital, o tradicional bien digitalizado.": "No screenshots, memes, edits of real photos or dark photos of sketches. Upload digital art, or traditional art that is well digitized.", "2. Clasificación y tags": "2. Classification and tags", "NSFW obligatorio.": "NSFW is mandatory.", "Si hay desnudez explícita, lencería muy sugerente o situaciones eróticas, avísame al enviarla para marcarla como": "If there is explicit nudity, very suggestive lingerie or erotic situations, tell me when you send it so I can mark it as", ". Si no lo avisas y lo es, se rechaza.": ". If you don't say so and it is, it will be rejected.", "Red social opcional.": "Social link is optional.", "Solo se aceptan enlaces de X (Twitter), Instagram o TikTok, y deben ser tuyos. Los enlaces de otros sitios se rechazan.": "Only X (Twitter), Instagram or TikTok links are accepted, and they must be yours. Links to other sites are rejected.", "Tags reales.": "Real tags.", "Usa solo palabras que describan tu dibujo (oc, fantasy, digital). Llenar de tags sin relación para ganar visibilidad causa el rechazo.": "Use only words that describe your drawing (oc, fantasy, digital). Stuffing in unrelated tags to gain visibility causes rejection.", "3. Contenido prohibido": "3. Prohibited content", "🚨 Categoría A: expulsión inmediata": "🚨 Category A: immediate ban", "Menores o aspecto infantil": "Minors or childlike appearance", "(lolicon, shotacon, cub). Cero tolerancia a contenido erótico o sugerente con menores o con rasgos infantiles, aunque se alegue que son \"ficticios\" o \"milenarios\".": "(lolicon, shotacon, cub). Zero tolerance for erotic or suggestive content involving minors or childlike features, even if they are claimed to be \"fictional\" or \"thousands of years old\".", "Zoofilia y feral sexual.": "Zoophilia and sexual feral content.", "El arte anthro/furry (personajes antropomórficos) se permite; el contenido sexual explícito con animales reales, cuadrúpedos o feral, no.": "Anthro/furry art (anthropomorphic characters) is allowed; explicit sexual content with real animals, quadrupeds or feral is not.", "🩸 Categoría B: violencia grotesca": "🩸 Category B: grotesque violence", "Gore extremo, mutilación y tortura.": "Extreme gore, mutilation and torture.", "Nada de desmembramientos, vísceras expuestas, decapitación o desollamiento detallados. El arte oscuro o de terror se permite si no cae en el morbo anatómico.": "No detailed dismemberment, exposed viscera, decapitation or flaying. Dark or horror art is allowed as long as it doesn't fall into anatomical morbidity.", "Necrofilia.": "Necrophilia.", "Prohibida cualquier interacción erótica o romántica con cadáveres o cuerpos en descomposición.": "Any erotic or romantic interaction with corpses or decomposing bodies is prohibited.", "🤢 Categoría C: escatología y fetiches médicos": "🤢 Category C: scatology and medical fetishes", "Escatología": "Scatology", "(scat, vómito). Prohibido todo contenido centrado en heces o vómito.": "(scat, vomit). All content centered on feces or vomit is prohibited.", "Urofilia": "Urophilia", "(watersports). Prohibido el contenido explícito centrado en orina.": "(watersports). Explicit content centered on urine is prohibited.", "Fetiches médicos extremos.": "Extreme medical fetishes.", "Nada de sondas, agujas o procedimientos invasivos con tintes eróticos.": "No catheters, needles or invasive procedures with erotic overtones.", "🌀 Categoría D: deformación y degradación": "🌀 Category D: deformation and degradation", "Hard vore y canibalismo.": "Hard vore and cannibalism.", "El soft vore caricaturesco se evalúa caso por caso; masticación, desgarro, digestión realista o canibalismo explícito no se aceptan.": "Cartoonish soft vore is evaluated case by case; chewing, tearing, realistic digestion or explicit cannibalism are not accepted.", "Deformación corporal extrema.": "Extreme body deformation.", "Proporciones grotescas e imposibles, inflación hasta romperse o distorsiones masivas del cuerpo.": "Grotesque, impossible proportions, inflation to the point of bursting, or massive body distortions.", "Embarazo extremo.": "Extreme pregnancy.", "Contenido erótico con vientres monstruosos o caricaturas lascivas de la gestación.": "Erotic content with monstrous bellies or lewd caricatures of pregnancy.", "Crueldad psicológica extrema.": "Extreme psychological cruelty.", "Nada que glorifique abusos psicológicos realistas o trauma severo no simulado.": "Nothing that glorifies realistic psychological abuse or severe, non-simulated trauma.", "¿Qué pasa si rechazan mi obra?": "What happens if my artwork is rejected?", "Si rompe las normas de las categorías": "If it breaks the rules of categories", "B, C o D": "B, C or D", ", la obra se rechaza y se elimina.": ", the artwork is rejected and deleted.", "Si es de la": "If it belongs to", "categoría A": "category A", ", se veta al artista de forma permanente y sin previo aviso.": ", the artist is permanently banned without prior notice.", "Cada obra se revisa antes de aparecer, así que puede tardar un poco.": "Each artwork is reviewed before it appears, so it may take a while.", "Si ves algo que rompe las reglas, usa el botón ⚑ para reportarlo.": "If you see something that breaks the rules, use the ⚑ button to report it."});
-function detectLang() {
-  try { const saved = localStorage.getItem('lang'); if (saved === 'es' || saved === 'en') return saved; } catch (e) {}
-  for (const l of (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'es'])) {
-    const c = String(l).toLowerCase().slice(0, 2);
-    if (c === 'es' || c === 'en') return c;
-  }
-  return 'es'; // idioma por defecto
-}
-const LANG = detectLang();
-const T = s => (LANG === 'en' && EN[s]) || s;
-document.documentElement.lang = LANG;
-function setLang(l) { try { localStorage.setItem('lang', l); } catch (e) {} location.reload(); }
-document.addEventListener('DOMContentLoaded', () => {
-  const sw = document.createElement('button');
-  sw.className = 'btn'; sw.type = 'button'; sw.id = 'langBtn';
-  sw.textContent = LANG === 'en' ? '🌐 ES' : '🌐 EN';
-  sw.title = LANG === 'en' ? 'Cambiar a español' : 'Switch to English';
-  sw.onclick = () => setLang(LANG === 'en' ? 'es' : 'en');
-  document.getElementById('authBtn').before(sw);
-  if (LANG !== 'en') return;
-  const skip = new Set(['SCRIPT', 'STYLE']), mod = document.getElementById('v-mod');
-  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), nodes = [];
-  while (w.nextNode()) nodes.push(w.currentNode);
-  nodes.forEach(n => {
-    if (skip.has(n.parentNode.nodeName) || (mod && mod.contains(n))) return;
-    const m = n.nodeValue.match(/^(\s*)([\s\S]*?)(\s*)$/);
-    if (m[2] && EN[m[2]]) n.nodeValue = m[1] + EN[m[2]] + m[3];
-  });
-  document.querySelectorAll('[placeholder],[title],[aria-label],[alt]').forEach(el => {
-    if (mod && mod.contains(el)) return;
-    ['placeholder', 'title', 'aria-label', 'alt'].forEach(a => {
-      const v = el.getAttribute(a); if (v && EN[v]) el.setAttribute(a, EN[v]);
-    });
-  });
-  document.title = 'Share My Art!';
-});
-</script>
-<script>
-/* ====== CONFIGURACIÓN ====== */
-const SUPABASE_URL = 'https://rlukylftywvungehsskj.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_b9V8bbWS2rnOTlq21lqy5Q_8Tq0LdxE'; // clave pública, es seguro tenerla aquí
-const BUCKET = 'art';
-// Valores de la columna works.status. Si en tu SQL usaste otros, cámbialos aquí.
-const ST = { PENDING: 'pending', APPROVED: 'approved', REJECTED: 'rejected' };
-// Límites (deben coincidir con los del SQL de seguridad)
-const MAX_TITLE = 60, MAX_AUTHOR = 30, MAX_TAGS = 8, MAX_FILE_MB = 15, MIN_SIDE = 500;
-const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
-const TAG_RE = /^[a-z0-9áéíóúüñ_-]{2,20}$/;
-const SOCIALS = [['x.com', 'X'], ['twitter.com', 'X'], ['instagram.com', 'Instagram'], ['tiktok.com', 'TikTok']];
-/* =========================== */
-
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-const $ = s => document.querySelector(s);
-let user = null, isAdmin = false, works = [];
-const BANNER_TXT = document.querySelector('#banner').textContent;
-/* Banners aleatorios: carpeta bannersSFW/ con 1.png, 2.png, 3.png… y carpeta bannersNSFW/ con 1.png, 2.png…  (1500×500).
-   Numeración seguida, sin saltos (la búsqueda se detiene en el primer número que no exista).
-   Cada visita elige uno al azar distinto al de la visita anterior. Si la carpeta está vacía usa sfwbanner.* / nsfwbanner.*
-   de la raíz; si tampoco hay, deja el texto. */
-const BANNER_EXT = ['png', 'jpg', 'jpeg', 'webp'], BANNER_DIRS = { sfw: 'bannersSFW/', nsfw: 'bannersNSFW/' }, BANNER_MAX = 50;
-const bannerLists = {}, bannerPick = {};
-const fileExists = src => fetch(src, { method: 'HEAD' }).then(r => r.ok).catch(() => false);
-async function firstExisting(base) {
-  for (const e of BANNER_EXT) if (await fileExists(base + '.' + e)) return base + '.' + e;
-  return null;
-}
-function listBanners(key) {
-  if (!bannerLists[key]) bannerLists[key] = (async () => {
-    const out = [];
-    for (let n = 1; n <= BANNER_MAX; n++) {
-      const f = await firstExisting(BANNER_DIRS[key] + n);
-      if (!f) break;
-      out.push(f);
-    }
-    if (!out.length) { const old = await firstExisting(key + 'banner'); if (old) out.push(old); }
-    return out;
-  })();
-  return bannerLists[key];
-}
-async function pickBanner(key) {
-  if (key in bannerPick) return bannerPick[key];            // ya elegido en esta visita
-  const list = await listBanners(key);
-  let pick = null;
-  if (list.length) {
-    let last = null; try { last = localStorage.getItem('smaBn_' + key); } catch (e) {}
-    const opts = list.length > 1 ? list.filter(x => x !== last) : list;   // nunca el mismo que la vez anterior
-    pick = opts[Math.floor(Math.random() * opts.length)];
-    try { localStorage.setItem('smaBn_' + key, pick); } catch (e) {}
-  }
-  return (bannerPick[key] = pick);
-}
-async function setBanner(on) {
-  const el = document.querySelector('#banner');
-  const src = await pickBanner(on ? 'nsfw' : 'sfw');
-  if (document.body.classList.contains('nsfwmode') !== on) return; // el modo cambió mientras cargaba
-  if (src) {
-    const img = document.createElement('img');
-    img.src = src; img.decoding = 'async';
-    img.alt = on ? 'Share My Art! — NSFW +18' : 'Share My Art!';
-    el.replaceChildren(img); el.classList.add('has-img');
-  } else {
-    el.classList.remove('has-img');
-    el.textContent = on ? T('🔞 Modo NSFW +18 — solo contenido para adultos') : T(BANNER_TXT);
-  }
-}
-setBanner(false);
-let nsfwOn = false, query = '', tagFilter = '', signUp = false, shown = [], lbList = [];
-
-function h(tag, props = {}, ...kids) {
-  const e = document.createElement(tag);
-  for (const [k, v] of Object.entries(props)) {
-    if (k === 'class') e.className = v;
-    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
-    else e.setAttribute(k, v);
-  }
-  for (const c of kids.flat()) if (c != null) e.append(c);
-  return e;
-}
-function toast(msg) {
-  const t = $('#toast'); t.textContent = msg; t.style.display = 'block';
-  clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = 'none', 4500);
-}
-function imgUrl(path) { return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl; }
-/* miniatura ligera para el feed; si no existe (obras viejas) cae a la imagen completa */
-const thumbPath = path => path.replace(/\.\w+$/, '_t.webp');
-/* recuerda qué obras no tienen miniatura para no volver a pedirla (los 404 no se guardan en caché) */
-const noThumb = new Set();
-function thumbImg(path, attrs) {
-  const im = h('img', Object.assign({ src: imgUrl(noThumb.has(path) ? path : thumbPath(path)), loading: 'lazy', decoding: 'async',
-    onerror: ev => { const im = ev.target;
-      if (!im.dataset.full) { noThumb.add(path); im.dataset.full = 1; im.src = imgUrl(path); }
-      else if (!im.dataset.retry) { im.dataset.retry = 1; setTimeout(() => { im.src = imgUrl(path) + '?r=' + Date.now(); }, 1500); } } }, attrs));
-  /* mientras no carga, ocupa espacio (3:4) para que lazy no descargue todo de golpe */
-  im.addEventListener('load', () => im.classList.add('ok'));
-  return im;
-}
-function store(k, v) { try { v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch (e) {} }
-function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-
-/* ----- vistas ----- */
-function go(view) {
-  if (view === 'upload' && !user) { view = 'contact'; $('#contactNote').style.display = 'none'; }
-  if (view === 'mod' && !isAdmin) return;
-  if (view !== 'profile') applyProfileTheme(null);
-  if (view !== 'profile' && location.hash.startsWith('#u/')) history.replaceState(null, '', location.pathname + location.search);
-  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + view));
-  if (view === 'mod') { loadMod(); loadBdAdmin(); }
-  if (view === 'contact' && !$('#contactNote').textContent) $('#contactNote').style.display = 'none';
-  window.scrollTo(0, 0);
-}
-document.addEventListener('click', e => {
-  const a = e.target.closest('[data-go]'); if (a) { e.preventDefault(); go(a.dataset.go); }
-});
-
-/* ----- feed ----- */
-async function loadWorks() {
-  const { data, error } = await sb.from('works').select('*').eq('status', ST.APPROVED)
-    .order('created_at', { ascending: false }).limit(300);
-  if (error) { works = []; showEmpty(T('No se pudo cargar el feed: ') + error.message); return; }
-  works = data || [];
-  renderTags(); renderFeed();
-}
-let allProfiles = [];
-async function loadProfiles() {
-  const { data } = await sb.from('profiles').select('user_id,name,avatar_v');
-  allProfiles = data || [];
-  paintDonors();
-  if (query) renderFeed();
-}
-/* Donadores: enlaza cada marco con su perfil (por nombre) y muestra su foto real */
-function donorProfile(name) {
-  const n = (name || '').trim().toLowerCase();
-  const p = allProfiles.find(x => (x.name || '').trim().toLowerCase() === n);
-  if (p) return p;
-  const w = works.find(x => x.user_id && (x.author || '').trim().toLowerCase() === n);
-  return w ? { user_id: w.user_id } : null;
-}
-function paintDonors() {
-  document.querySelectorAll('.fr[data-donor]').forEach(el => {
-    const p = donorProfile(el.dataset.donor);
-    if (!p || !p.avatar_v) return;
-    const box = el.querySelector('.fr-a'), letter = box.textContent;
-    const src = sb.storage.from('avatars').getPublicUrl(p.user_id + '.webp').data.publicUrl + '?v=' + p.avatar_v;
-    box.replaceChildren(h('img', { src, alt: '', decoding: 'async', onerror: ev => { ev.target.replaceWith(document.createTextNode(letter)); } }));
-  });
-}
-function openDonor(el) {
-  const p = donorProfile(el.dataset.donor);
-  if (p) openProfile(p.user_id); else toast('Este donador aún no tiene perfil.');
-}
-document.addEventListener('click', e => { const el = e.target.closest('.fr[data-donor]'); if (el) openDonor(el); });
-document.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const el = e.target.closest && e.target.closest('.fr[data-donor]'); if (el) { e.preventDefault(); openDonor(el); } });
-/* perfiles cuyo nombre (o el autor de alguna obra) coincide con la búsqueda */
-function matchProfiles(q) {
-  if (!q) return [];
-  const found = new Map();
-  allProfiles.forEach(p => {
-    const nm = p.name || (works.find(w => w.user_id === p.user_id) || {}).author || '';
-    if (nm.toLowerCase().includes(q)) found.set(p.user_id, { uid: p.user_id, name: nm, p });
-  });
-  works.forEach(w => {
-    if (w.user_id && !found.has(w.user_id) && (w.author || '').toLowerCase().includes(q))
-      found.set(w.user_id, { uid: w.user_id, name: w.author, p: allProfiles.find(x => x.user_id === w.user_id) || null });
-  });
-  return [...found.values()].slice(0, 12);
-}
-function renderProfRes(list) {
-  const box = $('#profRes'); box.replaceChildren();
-  box.style.display = list.length ? '' : 'none';
-  if (!list.length) return;
-  box.append(h('div', { class: 'lbl' }, T('Artistas')));
-  list.forEach(r => {
-    const n = works.filter(w => w.user_id === r.uid).length;
-    box.append(h('a', { class: 'pres', onclick: () => openProfile(r.uid) }, avEl(r.p || { user_id: r.uid }, r.name),
-      h('div', { class: 'nm' }, h('b', {}, r.name), h('span', {}, n + T(' obra(s)')))));
-  });
-}
-const visible = () => works.filter(w => !!w.nsfw === nsfwOn);
-function showEmpty(msg) { const e = $('#empty'); e.textContent = msg || ''; e.style.display = msg ? 'block' : 'none'; }
-function renderTags() {
-  const count = {};
-  visible().forEach(w => (w.tags || []).forEach(t => { t = t.trim().toLowerCase(); if (t) count[t] = (count[t] || 0) + 1; }));
-  const top = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 14).map(x => x[0]);
-  const bar = $('#tagBar'); bar.replaceChildren(T('Tags: '));
-  if (tagFilter) bar.append(h('a', { onclick: () => { tagFilter = ''; renderTags(); renderFeed(); } }, T('✕ quitar filtro')), ' ');
-  top.forEach(t => bar.append(h('a', { class: t === tagFilter ? 'on' : '', onclick: () => { tagFilter = t; renderTags(); renderFeed(); } }, t)));
-}
-function renderFeed() {
-  const q = query.toLowerCase();
-  const list = visible().filter(w => {
-    if (tagFilter && !(w.tags || []).map(t => t.toLowerCase()).includes(tagFilter)) return false;
-    if (!q) return true;
-    return (w.title || '').toLowerCase().includes(q) || (w.author || '').toLowerCase().includes(q) ||
-      (w.tags || []).some(t => t.toLowerCase().includes(q));
-  });
-  const profs = matchProfiles(q); renderProfRes(profs);
-  const feed = $('#feed'); feed.replaceChildren();
-  showEmpty(list.length || profs.length ? '' : (visible().length ? T('No hay resultados para esa búsqueda.') : (nsfwOn ? T('Aún no hay obras NSFW publicadas.') : T('Aún no hay obras publicadas.'))));
-  shown = list;
-  feed._cards = list.map((w, i) => card(w, i, list));
-  layoutFeed(feed);
-}
-/* masonry en columnas: cada tarjeta va a la columna más baja, sin huecos a la derecha */
-let lastCols = 0, layoutT = 0;
-const feedCols = f => Math.max(1, parseInt(getComputedStyle(f || $('#feed')).getPropertyValue('--cols')) || 1);
-function layoutFeed(feed) {
-  feed = feed instanceof Element ? feed : $('#feed');
-  const cards = feed._cards || [], n = feedCols(feed);
-  lastCols = n;
-  const cols = Array.from({ length: n }, () => h('div', { class: 'fcol' }));
-  const hts = new Array(n).fill(0);
-  const cw = Math.max(80, (feed.clientWidth || window.innerWidth) / n);
-  cards.forEach(c => {
-    const im = c.querySelector('img');
-    const ratio = im && im.naturalWidth ? im.naturalHeight / im.naturalWidth : 1;
-    let k = 0; for (let j = 1; j < n; j++) if (hts[j] < hts[k]) k = j;
-    cols[k].append(c); hts[k] += cw * ratio + 70;
-  });
-  feed.replaceChildren(...cols);
-}
-let pressing = false;
-['pointerdown'].forEach(ev => document.addEventListener(ev, () => { pressing = true; }, true));
-['pointerup', 'pointercancel', 'click'].forEach(ev => document.addEventListener(ev, () => { setTimeout(() => { pressing = false; }, 0); }, true));
-function relayoutSoon() { clearTimeout(layoutT); layoutT = setTimeout(() => {
-    if (pressing) return relayoutSoon(); layoutFeed($('#feed')); layoutFeed($('#pfFeed')); }, 120); }
-window.addEventListener('resize', () => { if (feedCols() !== lastCols) { layoutFeed($('#feed')); layoutFeed($('#pfFeed')); } });
-function card(w, i, list) {
-  const wrap = h('div', { class: 'wrap', onclick: () => { lbList = list; openLb(i); } }, thumbImg(w.image_path, { class: 'art', alt: w.title || '', onload: relayoutSoon }));
-  const rep = h('button', { class: 'ic', title: T('Reportar'), onclick: () => report(w.id) }, icon('report', '⚑'));
-  return h('div', { class: 'card' }, wrap,
-    h('div', { class: 'cap' }, h('div', { class: 't' }, w.title || T('Sin título')), h('span', {}, T('por '), authorEl(w)),
-      h('div', { class: 'acts' }, likeBtn(w), shareBtn(w), rep)));
-}
-async function report(id) {
-  if (user && !confirm(T('¿Reportar esta obra a moderación?'))) return;
-  if (!user) {
-    const w = works.find(x => x.id === id);
-    closeLb();
-    const n = $('#contactNote'); n.textContent = T('Para reportar la obra «') + ((w && w.title) || T('sin título')) + T('», escríbeme por X o Discord indicando el motivo.'); n.style.display = 'block';
-    return go('contact');
-  }
-  const { error } = await sb.rpc('report_work', { p_id: id });
-  if (error) toast(T('No se pudo reportar: ') + error.message);
-  else toast(T(T('Gracias, la obra fue reportada.')));
-}
-
-/* ----- validación y tags ----- */
-const clean = v => v.replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim();
-function parseTags(str) {
-  const out = [];
-  for (const raw of str.split(',')) {
-    const t = clean(raw).toLowerCase().replace(/^#+/, '').replace(/ /g, '-');
-    if (!t) continue;
-    if (!TAG_RE.test(t)) throw new Error('Tag no válido: "' + raw.trim() + '". Usa 2 a 20 caracteres: letras, números, - o _.');
-    if (!out.includes(t)) out.push(t);
-  }
-  if (out.length > MAX_TAGS) throw new Error(T('Máximo 8 tags.'));
-  return out;
-}
-/* red social: solo X, Instagram o TikTok, siempre por https */
-function parseSocial(str) {
-  str = clean(str || '');
-  if (!str) return null;
-  if (str.length > 200) throw new Error(T('El enlace de red social es demasiado largo (máx. 200 caracteres).'));
-  let u;
-  try { u = new URL(/^[a-z][a-z0-9+.-]*:/i.test(str) ? str : 'https://' + str); }
-  catch (e) { throw new Error(T('El enlace de red social no es válido.')); }
-  if (u.protocol !== 'https:' && u.protocol !== 'http:') throw new Error(T('El enlace de red social debe empezar con https://'));
-  if (u.username || u.password || u.port) throw new Error(T('El enlace de red social no es válido.'));
-  const host = u.hostname.toLowerCase();
-  const net = SOCIALS.find(([d]) => host === d || host.endsWith('.' + d));
-  if (!net) throw new Error(T('Solo se aceptan enlaces de X (Twitter), Instagram o TikTok.'));
-  if (u.pathname.length < 2) throw new Error(T('Pon el enlace a tu perfil o publicación, no solo al sitio principal.'));
-  const url = 'https://' + host + u.pathname + u.search;
-  if (url.length > 200 || !/^https:\/\/([a-z0-9-]+\.)*(x\.com|twitter\.com|instagram\.com|tiktok\.com)(\/[^\s<>"']*)?$/i.test(url))
-    throw new Error(T('El enlace de red social contiene caracteres no permitidos.'));
-  return { url, name: net[1] };
-}
-function socialOf(u) { try { return parseSocial(u); } catch (e) { return null; } }
-const socialLink = so => h('a', { class: 'btn', href: so.url, target: '_blank', rel: 'noopener noreferrer nofollow' }, '🔗 ' + so.name + ' ↗');
-function updCounters() {
-  document.querySelectorAll('[data-count]').forEach(el => {
-    el.textContent = $('#' + el.dataset.count).value.length + '/' + el.dataset.max;
-  });
-}
-document.querySelectorAll('[data-count]').forEach(el => $('#' + el.dataset.count).addEventListener('input', updCounters));
-updCounters();
-
-/* editor de tags (solo admins; la base de datos también lo exige) */
-function tagEditor(w, onDone) {
-  const box = h('div', { class: 'tagedit' });
-  async function save(tags) {
-    if (tags.length > MAX_TAGS) return toast(T('Máximo 8 tags.'));
-    const { data, error } = await sb.from('works').update({ tags }).eq('id', w.id).select('id');
-    if (error) return toast('Error: ' + error.message);
-    if (!data || !data.length) return toast(T('No tienes permiso para editar tags.'));
-    w.tags = tags; draw(); if (onDone) onDone();
-  }
-  function draw() {
-    box.replaceChildren();
-    (w.tags || []).forEach(t => box.append(h('span', { class: 'chip' }, '#' + t,
-      h('button', { type: 'button', title: T('Quitar tag'), onclick: () => save((w.tags || []).filter(x => x !== t)) }, '×'))));
-    const inp = h('input', { type: 'text', placeholder: T('+ añadir'), maxlength: '20' });
-    inp.addEventListener('keydown', ev => {
-      if (ev.key !== 'Enter') return;
-      ev.preventDefault();
-      try { const add = parseTags(inp.value); if (add.length) save([...new Set([...(w.tags || []), ...add])]); }
-      catch (e) { toast(e.message); }
-    });
-    box.append(inp);
-  }
-  draw(); return box;
-}
-
-/* ----- visor de imágenes ----- */
-let lbI = -1, lbId = null;
-function openLb(i) {
-  if (i < 0 || i >= lbList.length) return;
-  lbI = i;
-  const w = lbList[i]; lbId = w.id;
-  const img = $('#lbImg'); img.removeAttribute('src'); img.src = imgUrl(w.image_path); img.alt = w.title || '';
-  const multi = lbList.length > 1;
-  $('#lbPrev').style.display = multi ? '' : 'none'; $('#lbNext').style.display = multi ? '' : 'none';
-  const needLogin = fn => async () => { if (!user) closeLb(); await fn(); if ($('#lb').classList.contains('on')) { const k = lbList.findIndex(x => x.id === lbId); if (k >= 0) openLb(k); else closeLb(); } };
-  $('#lbInfo').replaceChildren(
-    h('div', { class: 'lbt' }, w.title || T('Sin título')),
-    h('div', { class: 'lba' }, T('Por: '), authorEl(w)),
-    h('div', {}, (w.tags || []).map(t => h('a', { class: 'chip', onclick: () => { closeLb(); go('feed'); tagFilter = t; renderTags(); renderFeed(); window.scrollTo(0, 0); } }, '#' + t))),
-    h('div', { class: 'lbacts' },
-      likeBtn(w, 'btn'),
-      shareBtn(w, 'btn'),
-      h('button', { class: 'btn', onclick: needLogin(() => report(w.id)) }, icon('report', '⚑'), ' ' + T('Reportar')),
-      socialOf(w.social_url) ? socialLink(socialOf(w.social_url)) : null),
-    isAdmin ? h('div', {}, h('div', { class: 'lbh' }, 'Admin: edita los tags'), tagEditor(w, () => { renderTags(); })) : null);
-  $('#lb').classList.add('on'); document.body.style.overflow = 'hidden';
-  if (cmWorkId !== w.id) { cmWorkId = w.id; clearReply(); $('#cmInput').value = ''; $('#cmInput').style.height = ''; $('#lbScroll').scrollTop = 0; $('#lb').scrollTop = 0; loadComments(w.id); }
-  cmChrome();
-}
-/* ----- comentarios ----- */
-let cmWorkId = null, cmData = [], cmReply = null;
-const cmCache = new Map(); // work_id -> { t, data }
-function cmChrome() {
-  const ta = $('#cmInput'); ta.disabled = !user;
-  ta.placeholder = user ? T('Escribe un comentario…') : T('Entra a tu cuenta para comentar.');
-  $('#cmSend').textContent = T('Enviar'); $('#cmSend').disabled = !user;
-}
-async function loadComments(id) {
-  $('#cmH').textContent = T('Comentarios');
-  const hit = cmCache.get(id);
-  if (hit && Date.now() - hit.t < 60000) { cmData = hit.data.slice(); renderComments(); return; }
-  cmData = [];
-  $('#cmList').replaceChildren(h('div', { class: 'cm-empty' }, T('Cargando…')));
-  const { data, error } = await sb.from('comments').select('id,user_id,body,created_at,parent_id').eq('work_id', id).order('created_at', { ascending: true }).limit(200);
-  if (id !== cmWorkId) return;
-  if (error) { $('#cmList').replaceChildren(h('div', { class: 'cm-empty' }, T('No se pudieron cargar los comentarios.'))); return; }
-  cmData = data || []; cmCache.set(id, { t: Date.now(), data: cmData.slice() }); renderComments();
-}
-function clearReply() { cmReply = null; $('#cmRep').hidden = true; }
-function startReply(c, name) {
-  cmReply = { id: c.id, name };
-  $('#cmRepTxt').textContent = T('Respondiendo a ') + name; $('#cmRep').hidden = false;
-  const ta = $('#cmInput');
-  if (!ta.value.trim()) ta.value = c.parent_id ? '@' + name + ' ' : '';
-  ta.focus(); ta.dispatchEvent(new Event('input'));
-}
-function cmItem(c, isReply, byId) {
-  const p = allProfiles.find(x => x.user_id === c.user_id), name = (p && p.name) || T('Usuario');
-  const del = user && (c.user_id === user.id || isAdmin) ? h('button', { class: 'cm-x', title: T('Borrar'), onclick: () => delComment(c) }, '✕') : null;
-  const rbtn = user ? h('button', { class: 'cm-act', type: 'button', onclick: () => startReply(c, name) }, T('Responder')) : null;
-  return h('div', { class: 'cm' + (isReply ? ' cm-reply' : '') }, avEl(p, name),
-    h('div', { class: 'cm-b' },
-      h('div', { class: 'cm-n' }, h('a', { onclick: () => openProfile(c.user_id) }, name), h('span', { class: 'cm-t' }, ago(c.created_at)), del),
-      h('div', { class: 'cm-txt' }, c.body), rbtn));
-}
-function renderComments() {
-  $('#cmH').textContent = T('Comentarios') + (cmData.length ? ' (' + cmData.length + ')' : '');
-  const box = $('#cmList');
-  if (!cmData.length) { box.replaceChildren(h('div', { class: 'cm-empty' }, T('Aún no hay comentarios.'))); return; }
-  const byId = new Map(cmData.map(c => [c.id, c])), kids = new Map(), roots = [];
-  const rootOf = c => { let p = c, n = 0; while (p.parent_id && byId.has(p.parent_id) && n++ < 50) p = byId.get(p.parent_id); return p; };
-  cmData.forEach(c => { const r = rootOf(c); if (r === c) roots.push(c); else { if (!kids.has(r.id)) kids.set(r.id, []); kids.get(r.id).push(c); } });
-  box.replaceChildren(...roots.map(r => h('div', { class: 'cm-thread' }, cmItem(r, false, byId),
-    kids.has(r.id) ? h('div', { class: 'cm-kids' }, ...kids.get(r.id).map(k => cmItem(k, true, byId))) : null)));
-}
-async function sendComment() {
-  const ta = $('#cmInput'), body = ta.value.trim(), id = cmWorkId, rp = cmReply;
-  if (!user) return toast(T('Entra a tu cuenta para comentar.'));
-  if (!body || !id) return;
-  $('#cmSend').disabled = true;
-  const row = { work_id: id, body }; if (rp) row.parent_id = rp.id;
-  const { data, error } = await sb.from('comments').insert(row).select('id,user_id,body,created_at,parent_id').single();
-  $('#cmSend').disabled = !user;
-  if (error) return toast(error.message);
-  ta.value = ''; ta.style.height = ''; clearReply();
-  if (id !== cmWorkId) return;
-  cmData.push(data); cmCache.set(id, { t: Date.now(), data: cmData.slice() }); renderComments();
-  const mine = [...$('#cmList').querySelectorAll('.cm')].pop(); if (mine) mine.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-}
-async function delComment(c) {
-  const hasKids = cmData.some(x => x.parent_id === c.id);
-  if (!confirm(T(hasKids ? '¿Borrar este comentario y sus respuestas?' : '¿Borrar este comentario?'))) return;
-  const { error } = await sb.from('comments').delete().eq('id', c.id);
-  if (error) return toast(error.message);
-  const gone = new Set([c.id]); let grew = true;
-  while (grew) { grew = false; cmData.forEach(x => { if (x.parent_id && gone.has(x.parent_id) && !gone.has(x.id)) { gone.add(x.id); grew = true; } }); }
-  cmData = cmData.filter(x => !gone.has(x.id));
-  if (cmReply && gone.has(cmReply.id)) clearReply();
-  cmCache.set(cmWorkId, { t: Date.now(), data: cmData.slice() }); renderComments();
-}
-$('#cmRepX').onclick = clearReply;
-$('#cmSend').onclick = sendComment;
-$('#cmInput').addEventListener('input', e => { const t = e.target; t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 120) + 'px'; });
-$('#cmInput').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && matchMedia('(pointer:fine)').matches) { e.preventDefault(); sendComment(); } });
-
-function closeLb() { if (/^#w\//.test(location.hash)) history.replaceState(null, '', location.href.split('#')[0]); cmWorkId = null; clearReply(); $('#lb').classList.remove('on'); document.body.style.overflow = ''; lbI = -1; lbId = null; }
-function navLb(d) {
-  if (lbList.length < 2) return;
-  let k = lbList.findIndex(x => x.id === lbId); if (k < 0) k = lbI;
-  openLb((k + d + lbList.length) % lbList.length);
-}
-$('#lbClose').onclick = closeLb;
-$('#lbPrev').onclick = () => navLb(-1);
-$('#lbNext').onclick = () => navLb(1);
-$('#lb').addEventListener('click', e => { if (e.target.id === 'lb' || e.target.id === 'lbStage') closeLb(); });
-document.addEventListener('keydown', e => {
-  if (!$('#lb').classList.contains('on') || ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
-  if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowLeft') navLb(-1); else if (e.key === 'ArrowRight') navLb(1);
-});
-
-/* ----- contacto ----- */
-$('#copyDiscord').onclick = async () => {
-  try { await navigator.clipboard.writeText('onlynyko'); toast(T('Usuario de Discord copiado: onlynyko')); }
-  catch (e) { toast(T('Mi usuario de Discord es: onlynyko')); }
-};
-
-/* ----- búsqueda y NSFW ----- */
-$('#search').addEventListener('input', e => {
-  query = e.target.value.trim();
-  if ($('#v-profile').classList.contains('on')) go('feed');
-  renderFeed();
-});
-$('#nsfwSw').addEventListener('change', e => {
-  if (e.target.checked) { e.target.checked = false; if (load('age18') === '1') setNsfw(true); else $('#ageModal').classList.add('on'); }
-  else setNsfw(false);
-});
-function setNsfw(on) {
-  nsfwOn = on; $('#nsfwSw').checked = on; tagFilter = '';
-  document.body.classList.toggle('nsfwmode', on);
-  setBanner(on);
-  renderTags(); renderFeed();
-  if ($('#v-profile').classList.contains('on')) showProfile(curUid);
-}
-$('#ageYes').onclick = () => { store('age18', '1'); $('#ageModal').classList.remove('on'); setNsfw(true); };
-$('#ageNo').onclick = () => { $('#ageModal').classList.remove('on'); setNsfw(false); };
-
-/* ----- auth ----- */
-function openAuth() { $('#authModal').classList.add('on'); }
-$('#aCancel').onclick = () => $('#authModal').classList.remove('on');
-$('#authForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const email = $('#aEmail').value.trim(), password = $('#aPass').value;
-  $('#aSubmit').disabled = true;
-  const { error } = await sb.auth.signInWithPassword({ email, password });
-  if (error) toast(error.message === 'Invalid login credentials' ? T('Correo o contraseña incorrectos.') : error.message);
-  else { $('#authModal').classList.remove('on'); $('#aPass').value = ''; }
-  $('#aSubmit').disabled = false;
-});
-$('#authBtn').onclick = async () => {
-  if (user) { await sb.auth.signOut(); toast(T('Sesión cerrada.')); } else openAuth();
-};
-/* ----- iconos PNG (carpeta img/ junto a index.html). Si falta alguno se muestra el emoji ----- */
-const ICON = { like: 'img/heart.png', likeOn: 'img/heart-on.png', bell: 'img/bell.png',
-  share: 'img/share.png', report: 'img/report.png', nComment: 'img/n-comment.png', nFollow: 'img/n-follow.png', nReply: 'img/n-reply.png', nLike: 'img/n-like.png', nOk: 'img/n-ok.png', nNo: 'img/n-no.png', nAdmin: 'img/n-admin.png' };
-function icon(key, fallback) {
-  return h('img', { class: 'ic-img', 'data-ic': key, src: ICON[key], alt: '', draggable: 'false', onerror: ev => ev.target.replaceWith(document.createTextNode(fallback)) });
-}
-/* ----- compartir ----- */
-async function shareWork(w) {
-  const url = location.href.split('#')[0] + '#w/' + w.id;
-  const data = { title: w.title || 'Share My Art!', text: (w.title || '') + (w.author ? ' — ' + w.author : ''), url };
-  if (matchMedia('(pointer:coarse)').matches && navigator.share) {
-    try { await navigator.share(data); return; } catch (e) { if (e && e.name === 'AbortError') return; }
-  }
-  try { await navigator.clipboard.writeText(url); toast(T('Enlace copiado.')); }
-  catch (e) { prompt(T('Copia este enlace:'), url); }
-}
-function shareBtn(w, cls) {
-  const b = h('button', { class: (cls || 'ic') + ' sh', title: T('Compartir'), onclick: ev => { ev.stopPropagation(); shareWork(w); } }, icon('share', '🔗'));
-  if (cls) b.append(' ' + T('Compartir'));
-  return b;
-}
-/* ----- likes ----- */
-const myLikes = new Set();
-async function loadMyLikes() {
-  myLikes.clear();
-  if (user) { const uid = user.id; try { const { data } = await sb.from('likes').select('work_id').eq('user_id', uid); if (user && user.id === uid) (data || []).forEach(r => myLikes.add(r.work_id)); } catch (e) {} }
-  document.querySelectorAll('[data-like]').forEach(paintLike);
-}
-function paintLike(el) {
-  const w = works.find(x => x.id === el.dataset.like), on = myLikes.has(el.dataset.like), n = (w && w.like_count) || 0;
-  el.classList.toggle('on', on); el.replaceChildren(icon(on ? 'likeOn' : 'like', on ? '♥' : '♡'), n ? ' ' + n : '');
-}
-function likeBtn(w, cls) {
-  const b = h('button', { class: (cls || 'ic') + ' lk', 'data-like': w.id, title: 'Like', onclick: ev => { ev.stopPropagation(); toggleLike(w); } });
-  paintLike(b); return b;
-}
-async function toggleLike(w) {
-  if (!user) return toast(T('Entra a tu cuenta para dar like.'));
-  const had = myLikes.has(w.id);
-  const apply = d => { d ? myLikes.delete(w.id) : myLikes.add(w.id); w.like_count = Math.max(0, (w.like_count || 0) + (d ? -1 : 1)); document.querySelectorAll('[data-like="' + w.id + '"]').forEach(paintLike); };
-  apply(had);
-  const r = had ? await sb.from('likes').delete().eq('user_id', user.id).eq('work_id', w.id) : await sb.from('likes').insert({ user_id: user.id, work_id: w.id });
-  if (r.error && !/duplicate/i.test(r.error.message)) { apply(!had); toast('Error: ' + r.error.message); }
-}
-
-/* ----- notificaciones ----- */
-let notifs = [], notifCh = null, actx = null;
-const AC = window.AudioContext || window.webkitAudioContext;
-document.addEventListener('pointerdown', () => { try { actx = actx || new AC(); actx.resume(); } catch (e) {} }, { once: true });
-function beep() {
-  try {
-    actx = actx || new AC(); const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
-    o.type = 'sine'; o.frequency.setValueAtTime(880, t); o.frequency.setValueAtTime(1320, t + .12);
-    g.gain.setValueAtTime(.15, t); g.gain.exponentialRampToValueAtTime(.001, t + .4);
-    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + .42);
-  } catch (e) {}
-}
-function ago(d) {
-  const m = Math.floor((Date.now() - new Date(d)) / 60000);
-  if (m < 1) return T('ahora'); if (m < 60) return m + ' min'; if (m < 1440) return Math.floor(m / 60) + ' h'; return Math.floor(m / 1440) + ' d';
-}
-$('#bellIc').replaceChildren(icon('bell', '🔔'));
-function paintBell() { $('#bellDot').style.display = notifs.some(n => !n.read) ? 'block' : 'none'; }
-async function startNotifs() {
-  if (notifCh) { sb.removeChannel(notifCh); notifCh = null; }
-  $('#bell').style.display = user ? '' : 'none';
-  $('#notifPanel').classList.remove('on'); notifs = []; paintBell();
-  if (!user) return;
-  const { data } = await sb.from('notifications').select('*').order('created_at', { ascending: false }).limit(50);
-  notifs = data || []; paintBell(); renderNotifs();
-  notifCh = sb.channel('notif-' + user.id).on('postgres_changes',
-    { event: 'INSERT', schema: 'public', table: 'notifications', filter: 'user_id=eq.' + user.id },
-    p => { notifs.unshift(p.new); notifs = notifs.slice(0, 50); paintBell(); renderNotifs(); beep(); }).subscribe();
-}
-function renderNotifs() {
-  const box = $('#notifList');
-  if (!notifs.length) { box.replaceChildren(h('div', { class: 'none' }, T('No tienes notificaciones.'))); return; }
-  box.replaceChildren(...notifs.map(n => {
-    const t = n.work_title || T('sin título'); let ico = ['nAdmin', '📢'], body;
-    if (n.type === 'like') { ico = ['nLike', '❤']; body = [h('b', {}, n.actor_name || T('Alguien')), T(' le dio like a «') + t + '»']; }
-    else if (n.type === 'approved') { ico = ['nOk', '✅']; body = [T('Tu obra «') + t + T('» fue publicada.')]; }
-    else if (n.type === 'rejected') { ico = ['nNo', '❌']; body = [T('Tu obra «') + t + T('» fue rechazada.'), n.message ? h('small', {}, T('Razón: ') + n.message) : null]; }
-    else if (n.type === 'comment') { ico = ['nComment', '🗨️']; body = [h('b', {}, n.actor_name || T('Alguien')), T(' comentó tu obra «') + t + '»', n.message ? h('small', {}, n.message) : null]; }
-    else if (n.type === 'follow') { ico = ['nFollow', '👤']; body = [h('b', {}, n.actor_name || T('Alguien')), T(' empezó a seguirte.')]; }
-    else if (n.type === 'reply') { ico = ['nReply', '💬']; body = [h('b', {}, n.actor_name || T('Alguien')), T(' respondió a tu comentario en «') + t + '»', n.message ? h('small', {}, n.message) : null]; }
-    else body = [h('b', {}, T('Administración: ')), n.message || ''];
-    const k = n.work_id ? works.findIndex(x => x.id === n.work_id) : -1;
-    const toProf = n.type === 'follow' && n.actor_id;
-    return h('div', { class: 'ni' + (n._new ? ' new' : '') + (k >= 0 || toProf ? ' go' : ''), onclick: toProf ? () => { $('#notifPanel').classList.remove('on'); openProfile(n.actor_id); } : k >= 0 ? () => { $('#notifPanel').classList.remove('on'); go('feed'); lbList = works; openLb(k); } : null },
-      h('div', { class: 'ico' }, icon(ico[0], ico[1])), h('div', {}, ...body, h('small', {}, ago(n.created_at))));
-  }));
-}
-$('#bell').addEventListener('click', async ev => {
-  ev.stopPropagation(); const p = $('#notifPanel'), open = !p.classList.contains('on');
-  p.classList.toggle('on', open); if (!open) return;
-  notifs.forEach(n => { n._new = !n.read; }); renderNotifs();
-  const ids = notifs.filter(n => !n.read).map(n => n.id);
-  if (ids.length) { notifs.forEach(n => { n.read = true; }); paintBell(); await sb.from('notifications').update({ read: true }).in('id', ids); }
-});
-document.addEventListener('click', e => { if (!e.target.closest('#notifPanel')) $('#notifPanel').classList.remove('on'); });
-function fillAdmTo() {
-  const sel = $('#admTo'); if (sel.options.length > 1) return;
-  sel.replaceChildren(h('option', { value: '' }, 'Todos los usuarios'), ...allProfiles.filter(p => p.name).sort((a, b) => a.name.localeCompare(b.name)).map(p => h('option', { value: p.user_id }, p.name)));
-}
-$('#admSend').addEventListener('click', async () => {
-  const msg = $('#admMsg').value.trim(), to = $('#admTo').value, note = $('#admMsgNote');
-  if (!isAdmin || !msg) return;
-  const ids = to ? [to] : allProfiles.map(p => p.user_id);
-  const { error } = await sb.from('notifications').insert(ids.map(id => ({ user_id: id, type: 'admin', message: msg })));
-  note.textContent = error ? 'Error: ' + error.message : 'Enviado a ' + ids.length + ' usuario(s).';
-  if (!error) $('#admMsg').value = '';
-});
-
-async function onSession(session) {
-  user = session ? session.user : null;
-  isAdmin = false;
-  if (user) {
-    const { data } = await sb.from('admins').select('user_id').eq('user_id', user.id).maybeSingle();
-    isAdmin = !!data;
-  }
-  $('#authBtn').textContent = user ? T('Salir') : T('Entrar');
-  $('#navMod').style.display = isAdmin ? '' : 'none';
-  if (!user && ($('#v-upload').classList.contains('on') || $('#v-mod').classList.contains('on'))) go('feed');
-  renderFeed();
-  $('#navMe').style.display = user ? '' : 'none';
-  startNotifs(); loadMyLikes();
-  if ($('#v-profile').classList.contains('on')) showProfile(curUid);
-}
-/* Supabase vuelve a avisar "SIGNED_IN" cada vez que regresas a la pestaña;
-   solo re-dibujamos si de verdad cambió el usuario (entrar/salir de cuenta) */
-let lastUid;
-sb.auth.onAuthStateChange((_ev, session) => {
-  const uid = session ? session.user.id : null;
-  if (uid === lastUid) return;
-  lastUid = uid;
-  setTimeout(() => onSession(session), 0);
-});
-
-/* ----- subir ----- */
-$('#upFile').addEventListener('change', e => {
-  const f = e.target.files[0], p = $('#upPrev');
-  if (!f) { p.style.display = 'none'; return; }
-  p.src = URL.createObjectURL(f); p.style.display = 'block';
-});
-async function toWebp(file) {
-  const bmp = await createImageBitmap(file);
-  const side = Math.max(bmp.width, bmp.height);
-  if (side < MIN_SIDE) throw new Error('La imagen es muy pequeña (mínimo ' + MIN_SIDE + ' px de lado largo).');
-  if (side > 12000) throw new Error(T('La imagen es demasiado grande (máximo 12000 px).'));
-  return encodeArtWebp(bmp, 1600, 0.85, 1.9 * 1024 * 1024);
-}
-async function encodeArtWebp(bmp, maxSide, q0, maxBytes) {
-  const s = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
-  const c = document.createElement('canvas');
-  c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
-  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-  let blob;
-  for (let q = q0; q >= 0.45; q -= 0.1) {
-    blob = await new Promise(r => c.toBlob(r, 'image/webp', q));
-    if (blob && blob.size <= maxBytes) break;
-  }
-  return blob;
-}
-$('#upForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  if (!user) return openAuth();
-  const file = $('#upFile').files[0]; if (!file) return;
-  let title, author, tags, social;
-  try {
-    if (!ALLOWED_TYPES.includes(file.type)) throw new Error(T('Formato no permitido. Usa JPG, PNG, WebP o GIF.'));
-    if (file.size > MAX_FILE_MB * 1024 * 1024) throw new Error('El archivo pesa más de ' + MAX_FILE_MB + ' MB.');
-    title = clean($('#upTitle').value); author = clean($('#upAuthor').value);
-    if (title.length < 3 || title.length > MAX_TITLE) throw new Error('El título debe tener de 3 a ' + MAX_TITLE + ' caracteres.');
-    if (author.length < 2 || author.length > MAX_AUTHOR) throw new Error('El autor debe tener de 2 a ' + MAX_AUTHOR + ' caracteres.');
-    tags = parseTags($('#upTags').value);
-    if (!tags.length) throw new Error(T('Agrega al menos 1 tag.'));
-    social = parseSocial($('#upSocial').value);
-  } catch (err) { return toast(err.message); }
-  const btn = $('#upBtn'); btn.disabled = true; btn.textContent = T('Subiendo...');
-  try {
-    const blob = await toWebp(file);
-    if (!blob || blob.size > 2 * 1024 * 1024) throw new Error(T('La imagen sigue pesando más de 2 MB. Prueba con una más pequeña.'));
-    const ext = blob.type === 'image/webp' ? 'webp' : 'png';
-    const path = user.id + '/' + crypto.randomUUID() + '.' + ext;
-    const up = await sb.storage.from(BUCKET).upload(path, blob, { contentType: blob.type, upsert: false, cacheControl: '31536000' });
-    if (up.error) throw up.error;
-    try {
-      const tb = await encodeArtWebp(await createImageBitmap(file), 600, 0.75, 150 * 1024);
-      if (tb) await sb.storage.from(BUCKET).upload(thumbPath(path), tb, { contentType: 'image/webp', upsert: true, cacheControl: '31536000' });
-    } catch (e) { console.warn('miniatura', e); }
-    const ins = await sb.from('works').insert({
-      user_id: user.id, title, author,
-      tags, nsfw: document.querySelector('input[name=upNsfw]:checked').value === '1',
-      image_path: path, social_url: social ? social.url : null, status: isAdmin ? ST.APPROVED : ST.PENDING
-    });
-    if (ins.error) { await sb.storage.from(BUCKET).remove([path, thumbPath(path)]); throw ins.error; }
-    $('#upForm').reset(); $('#upPrev').style.display = 'none'; updCounters();
-    toast(isAdmin ? '¡Obra publicada!' : '¡Listo! Tu obra quedó en revisión y aparecerá cuando sea aprobada.');
-    go('feed'); loadWorks();
-  } catch (err) { toast(T('No se pudo subir: ') + (err.message || err)); }
-  btn.disabled = false; btn.textContent = T('Enviar a revisión');
-});
-
-/* ----- añadir usuario (solo admins; la verificación real la hace la Edge Function) ----- */
-function genPass() {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
-  const r = crypto.getRandomValues(new Uint32Array(12));
-  return Array.from(r, n => chars[n % chars.length]).join('');
-}
-$('#nuGen').onclick = () => { $('#nuPass').value = genPass(); };
-$('#pwGen').onclick = () => { $('#pwPass').value = genPass(); };
-$('#pwForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const email = $('#pwEmail').value.trim(), password = $('#pwPass').value, out = $('#pwResult');
-  out.textContent = ''; $('#pwSubmit').disabled = true;
-  const { error } = await sb.rpc('admin_set_password', { p_email: email, p_password: password });
-  $('#pwSubmit').disabled = false;
-  if (error) { out.textContent = 'Error: ' + error.message; return; }
-  out.textContent = 'Contraseña cambiada. Correo: ' + email + ' · Nueva contraseña: ' + password;
-  $('#pwForm').reset(); toast(T('Contraseña cambiada.'));
-});
-$('#newUserForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const email = $('#nuEmail').value.trim(), password = $('#nuPass').value, name = $('#nuName').value.trim();
-  const out = $('#nuResult'); out.textContent = '';
-  $('#nuSubmit').disabled = true;
-  const { error } = await sb.rpc('admin_create_user', { p_email: email, p_password: password, p_name: name });
-  $('#nuSubmit').disabled = false;
-  if (error) { out.textContent = 'Error: ' + error.message; return; }
-  out.textContent = 'Usuario creado. Correo: ' + email + ' · Contraseña: ' + password;
-  $('#newUserForm').reset();
-  toast(T('Usuario creado.'));
-});
-
-/* ----- moderación ----- */
-/* Admin: crea la miniatura (_t.webp) de cada obra que aún no tiene. Es seguro repetirlo:
-   solo procesa las que faltan y nunca toca la imagen original. */
-async function genThumbs() {
-  const btn = $('#thumbBtn'), msg = $('#thumbMsg');
-  if (!isAdmin) return;
-  btn.disabled = true;
-  try {
-    const { data: ws, error } = await sb.from('works').select('image_path');
-    if (error) throw error;
-    const folders = [...new Set(ws.map(w => w.image_path.split('/')[0]))], have = new Set();
-    for (const f of folders) {
-      const { data, error: e } = await sb.storage.from(BUCKET).list(f, { limit: 1000 });
-      if (e) throw e;
-      (data || []).forEach(o => have.add(f + '/' + o.name));
-    }
-    const todo = ws.filter(w => have.has(w.image_path) && !have.has(thumbPath(w.image_path)));
-    let ok = 0, fail = 0, firstErr = '';
-    for (const w of todo) {
-      msg.textContent = 'Procesando ' + (ok + fail + 1) + ' de ' + todo.length + '…';
-      try {
-        const r = await fetch(imgUrl(w.image_path));
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        const tb = await encodeArtWebp(await createImageBitmap(await r.blob()), 600, 0.75, 150 * 1024);
-        if (!tb) throw new Error('no se pudo convertir');
-        const up = await sb.storage.from(BUCKET).upload(thumbPath(w.image_path), tb, { contentType: 'image/webp', upsert: false, cacheControl: '31536000' });
-        if (up.error && !/exist|duplicate/i.test(up.error.message)) throw up.error;
-        noThumb.delete(w.image_path); ok++;
-      } catch (e) { fail++; if (!firstErr) firstErr = e.message || String(e); }
-    }
-    msg.textContent = todo.length
-      ? 'Listo: ' + ok + ' creadas' + (fail ? ', ' + fail + ' con error (' + firstErr + ')' : '') + '.'
-      : 'Todas las obras ya tienen miniatura.';
-  } catch (e) { msg.textContent = 'Error: ' + (e.message || e); }
-  btn.disabled = false;
-}
-$('#thumbBtn').addEventListener('click', genThumbs);
-/* Admin: vuelve a descargar SOLO los íconos PNG de img/ (ignora la caché) y los repinta.
-   No toca obras, miniaturas, avatares ni nada más. */
-async function reloadIcons() {
-  const btn = $('#icBtn'), msg = $('#icMsg');
-  if (!isAdmin) return;
-  btn.disabled = true; msg.textContent = 'Recargando…';
-  let ok = 0, fail = 0;
-  const bust = Date.now();
-  await Promise.all(Object.values(ICON).map(async u => {
-    try { const r = await fetch(u, { cache: 'reload' }); r.ok ? ok++ : fail++; } catch (e) { fail++; }
-  }));
-  /* los <img> ya en pantalla: les cambio el src con ?v= para que muestren el nuevo al instante */
-  document.querySelectorAll('img.ic-img[data-ic]').forEach(im => { im.src = ICON[im.dataset.ic] + '?v=' + bust; });
-  /* los que habían caído al emoji (porque el PNG faltaba) se vuelven a pintar */
-  document.querySelectorAll('[data-like]').forEach(paintLike);
-  $('#bellIc').replaceChildren(icon('bell', '🔔'));
-  msg.textContent = 'Listo: ' + ok + ' íconos recargados' + (fail ? ', ' + fail + ' no se encontraron' : '') + '.';
-  btn.disabled = false;
-}
-$('#icBtn').addEventListener('click', reloadIcons);
-let statsOnce = false;
-async function loadStats() {
-  const box = $('#admStats'); box.textContent = 'Cargando…';
-  const { data, error } = await sb.rpc('admin_stats');
-  if (error) { box.textContent = 'Error: ' + error.message; return; }
-  const card = (n, l) => h('div', { class: 'stc' }, h('b', {}, String(n)), l);
-  const wk = data.weeks || [], max = Math.max(1, ...wk.map(x => x.works));
-  box.replaceChildren(
-    h('div', { class: 'stg' }, card(data.works_total, 'Obras publicadas'), card(data.works_pending, 'Obras pendientes'), card(data.users_total, 'Usuarios'),
-      card(data.active_7d, 'Activos 7 días'), card(data.active_30d, 'Activos 30 días'), card(data.likes_total, 'Likes'), card(data.comments_total, 'Comentarios')),
-    h('div', { class: 'hint' }, 'Por semana (últimas 8): obras publicadas · usuarios nuevos · comentarios'),
-    ...wk.map(x => h('div', { class: 'wk' }, h('span', {}, x.week), h('i', { style: 'width:' + Math.round(x.works / max * 100) + '%' }), h('span', {}, x.works + ' · ' + x.users + ' · ' + x.comments))),
-    h('div', { class: 'hint' }, '“Activos” cuenta usuarios con cuenta que iniciaron sesión en ese periodo; no incluye visitantes sin cuenta.'));
-}
-$('#statsBtn').onclick = loadStats;
-async function loadMod() {
-  if (!statsOnce && isAdmin) { statsOnce = true; loadStats(); }
-  fillAdmTo();
-  const list = $('#modList'); list.replaceChildren(); $('#modMsg').textContent = 'Cargando...';
-  const { data, error } = await sb.from('works').select('*')
-    .or('status.eq.' + ST.PENDING + ',reported.eq.true').order('created_at', { ascending: true });
-  if (error) { $('#modMsg').textContent = 'Error: ' + error.message; return; }
-  $('#modMsg').textContent = data.length ? data.length + ' pendiente(s) o reportada(s)' : 'Nada por revisar.';
-  data.forEach(w => {
-    const badges = h('div', {}, h('span', { class: 'badge' }, w.status), w.nsfw ? h('span', { class: 'badge' }, 'NSFW') : null, w.reported ? h('span', { class: 'badge' }, '⚑ reportada') : null);
-    const act = (label, cls, fn) => h('button', { class: 'btn ' + cls, onclick: async ev => { ev.target.disabled = true; await fn(); loadMod(); loadWorks(); } }, label);
-    list.append(h('div', { class: 'mod-item' },
-      thumbImg(w.image_path, { alt: '' }),
-      h('div', { class: 'info' }, badges, h('div', {}, h('b', {}, w.title || T('Sin título'))), h('div', {}, 'por ' + (w.author || '')),
-        socialOf(w.social_url) ? h('div', {}, socialLink(socialOf(w.social_url))) : null,
-        tagEditor(w),
-        h('div', { class: 'btns' },
-          act('Aprobar', 'primary', () => setStatus(w.id, ST.APPROVED, false)),
-          act('Rechazar', '', async () => { const r = prompt('Razón del rechazo (la verá el artista):'); if (r === null) return; await setStatus(w.id, ST.REJECTED, false, r.trim().slice(0, 300) || null); }),
-          act('Eliminar', 'danger', () => del(w))))));
-  });
-}
-async function setStatus(id, status, reported, reason) {
-  const row = { status, reported };
-  if (status === ST.REJECTED) row.reject_reason = reason || null;
-  const { error } = await sb.from('works').update(row).eq('id', id);
-  if (error) toast('Error: ' + error.message);
-}
-async function del(w) {
-  if (!confirm('¿Eliminar esta obra para siempre?')) return;
-  const { error } = await sb.from('works').delete().eq('id', w.id);
-  if (error) return toast('Error: ' + error.message);
-  await sb.storage.from(BUCKET).remove([w.image_path, thumbPath(w.image_path)]);
-}
-
-/* ----- perfiles ----- */
-const PCOL = ['#5b3f94', '#2f6f8f', '#2e7d5b', '#b0507a', '#a8742a', '#4a4a5a'];
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const AV_MAX_KB = 90;
-let curUid = null;
-const profCache = {};
-function authorEl(w) {
-  const name = w.author || T('anónimo');
-  return w.user_id ? h('a', { onclick: () => openProfile(w.user_id) }, name) : name;
-}
-function avEl(p, name) {
-  const letter = () => h('div', { class: 'av' }, (name || '?').trim().charAt(0).toUpperCase());
-  if (!p || !p.avatar_v) return letter();
-  const src = sb.storage.from('avatars').getPublicUrl(p.user_id + '.webp').data.publicUrl + '?v=' + p.avatar_v;
-  return h('img', { class: 'av', src, alt: '', decoding: 'async', onerror: ev => ev.target.replaceWith(letter()) });
-}
-function openProfile(uid) {
-  closeLb();
-  if (location.hash === '#u/' + uid) showProfile(uid); else location.hash = 'u/' + uid;
-}
-function openWorkById(id) {
-  const w = works.find(x => x.id === id);
-  if (!w) return toast(T('Obra no encontrada.'));
-  if (!!w.nsfw !== nsfwOn) return toast(T('Esta obra es NSFW. Activa el modo NSFW para verla.'));
-  if (!$('#v-feed').classList.contains('on')) go('feed');
-  lbList = visible(); const k = lbList.findIndex(x => x.id === id); if (k >= 0) openLb(k);
-}
-function route() {
-  const wm = location.hash.match(/^#w\/(.+)$/);
-  if (wm && UUID_RE.test(wm[1])) { openWorkById(wm[1]); return; }
-  const m = location.hash.match(/^#u\/(.+)$/);
-  if (m && UUID_RE.test(m[1])) showProfile(m[1]);
-  else if ($('#v-profile').classList.contains('on')) go('feed');
-}
-let folCount = 0, amFollowing = false;
-function paintFollow() {
-  const c = $('#pfFol'); if (c) c.textContent = String(folCount);
-  const b = $('#pfFollow'); if (b) { b.textContent = amFollowing ? T('Siguiendo') : T('Seguir'); b.classList.toggle('primary', !amFollowing); }
-}
-async function loadFollowInfo(uid) {
-  const cnt = sb.from('follows').select('*', { count: 'exact', head: true }).eq('followed_id', uid);
-  const mine = user && user.id !== uid ? sb.from('follows').select('followed_id').eq('follower_id', user.id).eq('followed_id', uid).maybeSingle() : Promise.resolve(null);
-  const [c, m] = await Promise.all([cnt, mine]);
-  if (curUid !== uid) return;
-  folCount = c.count || 0; amFollowing = !!(m && m.data); paintFollow();
-}
-async function toggleFollow() {
-  const uid = curUid; if (!user || !uid || user.id === uid) return;
-  const had = amFollowing, b = $('#pfFollow'); b.disabled = true;
-  amFollowing = !had; folCount = Math.max(0, folCount + (had ? -1 : 1)); paintFollow();
-  const r = had ? await sb.from('follows').delete().eq('follower_id', user.id).eq('followed_id', uid) : await sb.from('follows').insert({ followed_id: uid });
-  if (r.error && !/duplicate/i.test(r.error.message)) { amFollowing = had; folCount = Math.max(0, folCount + (had ? 1 : -1)); toast('Error: ' + r.error.message); }
-  b.disabled = false; paintFollow();
-}
-async function showProfile(uid) {
-  const first = curUid !== uid; curUid = uid;
-  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-profile'));
-  if (!(uid in profCache)) {
-    const { data } = await sb.from('profiles').select('*').eq('user_id', uid).maybeSingle();
-    profCache[uid] = data || null;
-  }
-  await loadBadges();
-  if (curUid !== uid) return;
-  applyProfileTheme(profCache[uid]);
-  const p = profCache[uid], all = works.filter(w => w.user_id === uid);
-  const name = (p && p.name) || (all[0] && all[0].author) || 'Artista';
-  const so = p && socialOf(p.social_url);
-  $('#pf').replaceChildren(
-    h('div', { class: 'pf-top', style: 'background-color:' + PCOL[(p && p.color) || 0] + (p && p.banner_v ? ";background-image:url('" + bnUrl(p) + "')" : '') }),
-    h('div', { class: 'pf-main' }, avEl(p, name),
-      user && user.id === uid ? h('button', { class: 'btn primary', onclick: openEdit }, T('Editar perfil'))
-        : user ? h('button', { class: 'btn primary', id: 'pfFollow', onclick: toggleFollow }, '…') : null),
-    h('div', { class: 'pf-info' }, h('h2', {}, name), p && p.bio ? h('p', { class: 'bio' }, p.bio) : null,
-      h('div', { class: 'pf-stats' },
-        h('div', {}, h('b', {}, String(all.length)), T('Obras')),
-        h('div', {}, h('b', {}, String(all.reduce((a, w) => a + (w.like_count || 0), 0))), T('Likes recibidos')),
-        h('div', {}, h('b', { id: 'pfFol' }, '–'), T('Seguidores'))),
-      so ? h('div', { style: 'margin-top:10px' }, socialLink(so)) : null),
-    ...[badgeRow(p, uid)].filter(Boolean));
-  loadFollowInfo(uid);
-  const list = all.filter(w => !!w.nsfw === nsfwOn), feed = $('#pfFeed');
-  shown = list; feed._cards = list.map((w, i) => card(w, i, list)); layoutFeed(feed);
-  const e = $('#pfEmpty');
-  e.textContent = list.length ? '' : (all.length ? 'No hay obras ' + (nsfwOn ? 'NSFW' : 'SFW') + ' de este artista.' : T('Este artista aún no tiene obras publicadas.'));
-  e.style.display = list.length ? 'none' : 'block';
-  if (first) window.scrollTo(0, 0);
-}
-/* ----- imágenes de perfil ----- */
-const BN_W = 1500, BN_H = 500, BN_MAX_KB = 350, AV_PX = 256, BIO_MAX = 160;
-const avUrl = p => sb.storage.from('avatars').getPublicUrl(p.user_id + '.webp').data.publicUrl + '?v=' + p.avatar_v;
-const bnUrl = p => sb.storage.from('banners').getPublicUrl(p.user_id + '.webp').data.publicUrl + '?v=' + p.banner_v;
-const cleanBio = v => v.replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, '').replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').trim();
-
-async function encodeWebp(canvas, maxKB) {
-  for (let q = 0.88; q >= 0.3; q -= 0.08) {
-    const blob = await new Promise(r => canvas.toBlob(r, 'image/webp', q));
-    if (blob && blob.type === 'image/webp' && blob.size <= maxKB * 1024) return blob;
-  }
-  return null;
-}
-function checkImgFile(f) {
-  if (!ALLOWED_TYPES.includes(f.type)) throw new Error(T('Formato no permitido. Usa JPG, PNG, WebP o GIF.'));
-  if (f.size > MAX_FILE_MB * 1024 * 1024) throw new Error('El archivo pesa más de ' + MAX_FILE_MB + ' MB.');
-}
-/* Recortador: arrastra para mover, rueda o barra para acercar. Devuelve un Blob WebP o null si se cancela. */
-async function cropImage(src, o) {
-  let bmp;
-  try { bmp = await createImageBitmap(src); } catch (e) { toast(T('No se pudo leer la imagen.')); return null; }
-  return new Promise(resolve => {
-    const vw = Math.max(200, Math.min(o.aspect > 1 ? 520 : 340, window.innerWidth - 70)), vh = Math.round(vw / o.aspect);
-    const minS = Math.max(vw / bmp.width, vh / bmp.height);
-    let z = 1, cx = bmp.width / 2, cy = bmp.height / 2;
-    const cv = h('canvas', { width: vw * 2, height: vh * 2 }); cv.style.width = vw + 'px'; cv.style.height = vh + 'px';
-    const wrap = h('div', { class: 'cr-wrap' }, cv, o.round ? h('div', { class: 'cr-round' }) : null);
-    wrap.style.width = vw + 'px'; wrap.style.height = vh + 'px';
-    const zoom = h('input', { type: 'range', min: '1', max: '4', step: '0.01', value: '1' });
-    const clamp = () => {
-      const s = minS * z, hw = vw / (2 * s), hh = vh / (2 * s);
-      cx = Math.min(Math.max(cx, hw), bmp.width - hw); cy = Math.min(Math.max(cy, hh), bmp.height - hh);
-    };
-    const paint = (c, W, H) => {
-      const s = minS * z, sw = vw / s, sh = vh / s, g = c.getContext('2d');
-      g.imageSmoothingQuality = 'high'; g.clearRect(0, 0, W, H);
-      g.drawImage(bmp, cx - sw / 2, cy - sh / 2, sw, sh, 0, 0, W, H);
-    };
-    const redraw = () => { clamp(); paint(cv, cv.width, cv.height); };
-    let drag = null;
-    wrap.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; wrap.setPointerCapture(e.pointerId); });
-    wrap.addEventListener('pointermove', e => {
-      if (!drag) return; const s = minS * z;
-      cx -= (e.clientX - drag.x) / s; cy -= (e.clientY - drag.y) / s; drag = { x: e.clientX, y: e.clientY }; redraw();
-    });
-    const end = () => { drag = null; };
-    wrap.addEventListener('pointerup', end); wrap.addEventListener('pointercancel', end);
-    wrap.addEventListener('wheel', e => { e.preventDefault(); z = Math.min(4, Math.max(1, z - e.deltaY * 0.002)); zoom.value = z; redraw(); }, { passive: false });
-    zoom.addEventListener('input', () => { z = +zoom.value; redraw(); });
-
-    const close = v => { m.remove(); bmp.close && bmp.close(); resolve(v); };
-    const ok = h('button', { type: 'button', class: 'btn primary', onclick: async () => {
-      ok.disabled = true;
-      const out = document.createElement('canvas'); out.width = o.outW; out.height = o.outH; paint(out, o.outW, o.outH);
-      const blob = await encodeWebp(out, o.maxKB);
-      if (!blob) { ok.disabled = false; return toast('La imagen no se pudo reducir al límite de ' + o.maxKB + ' KB. Prueba con otra.'); }
-      close(blob);
-    } }, 'Aplicar');
-    const m = h('div', { class: 'modal on' }, h('div', { class: 'panel', style: 'max-width:' + (vw + 60) + 'px' },
-      h('h2', {}, o.title), wrap,
-      h('div', { class: 'cr-z' }, h('span', {}, '🔍−'), zoom, h('span', {}, '🔍+')),
-      h('small', { class: 'hint' }, T('Arrastra para mover la imagen. ') + (o.hint || '')),
-      h('div', { class: 'btns' }, h('button', { type: 'button', class: 'btn', onclick: () => close(null) }, T('Cancelar')), ok)));
-    document.body.append(m); redraw();
-  });
-}
-
-PCOL.forEach((c, i) => $('#pfCols').append(h('label', {}, h('input', { type: 'radio', name: 'pfColor', value: String(i) }), h('span', { class: 'cdot', style: 'background:' + c }))));
-$('#navMe').onclick = () => { if (user) openProfile(user.id); };
-
-/* estado del editor: undefined = sin cambios, null = quitar, {blob,url,src} = nueva */
-let ed = {};
-const colorSel = () => +(document.querySelector('input[name=pfColor]:checked') || { value: 0 }).value;
-function paintEd() {
-  const old = profCache[user.id] || {}, bnEl = $('#edBn');
-  let bn = null;
-  if (ed.bn) bn = ed.bn.url; else if (ed.bn === undefined && old.banner_v) bn = bnUrl({ user_id: user.id, banner_v: old.banner_v });
-  bnEl.style.backgroundColor = PCOL[colorSel()];
-  bnEl.style.backgroundImage = bn ? "url('" + bn + "')" : 'none';
-  $('#edBnDel').style.display = bn ? '' : 'none';
-  $('#edBnAdj').style.display = ed.bn || (ed.bn === undefined && old.banner_v) ? '' : 'none';
-  let av = null;
-  if (ed.av) av = ed.av.url; else if (ed.av === undefined && old.avatar_v) av = avUrl({ user_id: user.id, avatar_v: old.avatar_v });
-  const nm = $('#pfName').value;
-  const letter = () => h('div', { class: 'av' }, (nm || '?').trim().charAt(0).toUpperCase());
-  $('#edAvImg').replaceChildren(av ? h('img', { class: 'av', src: av, alt: '', onerror: ev => ev.target.replaceWith(letter()) }) : letter());
-  $('#edAvDel').style.display = av ? '' : 'none';
-}
-function freeEd() { [ed.av, ed.bn].forEach(x => x && URL.revokeObjectURL(x.url)); ed = {}; }
-function closeEdit() { freeEd(); $('#pfModal').classList.remove('on'); if (user) applyProfileTheme(profCache[user.id]); }
-function openEdit() {
-  const p = profCache[user.id] || {};
-  freeEd();
-  $('#pfName').value = p.name || (works.find(w => w.user_id === user.id) || {}).author || '';
-  $('#pfBio').value = p.bio || ''; $('#pfSocial').value = p.social_url || '';
-  $('#pfBioCnt').textContent = $('#pfBio').value.length + '/' + BIO_MAX;
-  document.querySelector('input[name=pfColor][value="' + (p.color || 0) + '"]').checked = true;
-  edTheme = { bg: HEX_RE.test(p.bg_color || '') ? p.bg_color : null, bd: HEX_RE.test(p.bd_color || '') ? p.bd_color : null, bt: HEX_RE.test(p.btn_color || '') ? p.btn_color : null };
-  paintTheme(false);
-  paintEd(); $('#pfModal').classList.add('on');
-}
-$('#pfCancel').onclick = closeEdit;
-$('#pfBio').addEventListener('input', e => { $('#pfBioCnt').textContent = e.target.value.length + '/' + BIO_MAX; });
-$('#pfName').addEventListener('input', paintEd);
-$('#pfCols').addEventListener('change', paintEd);
-
-async function pickImage(kind, file, reuse) {
-  try {
-    const isBn = kind === 'bn';
-    if (!reuse) checkImgFile(file);
-    const blob = await cropImage(file, isBn
-      ? { aspect: BN_W / BN_H, outW: BN_W, outH: BN_H, maxKB: BN_MAX_KB, title: 'Ajustar banner', hint: 'Proporción 3:1.' }
-      : { aspect: 1, outW: AV_PX, outH: AV_PX, maxKB: AV_MAX_KB, title: 'Ajustar foto de perfil', round: true, hint: 'Se muestra en círculo.' });
-    if (!blob) return;
-    if (ed[kind]) URL.revokeObjectURL(ed[kind].url);
-    ed[kind] = { blob, url: URL.createObjectURL(blob), src: file };
-    paintEd();
-  } catch (err) { toast(err.message || String(err)); }
-}
-$('#edBnPick').onclick = () => $('#pfBnFile').click();
-$('#edAvPick').onclick = () => $('#pfAvFile').click();
-$('#pfBnFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) pickImage('bn', f); };
-$('#pfAvFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) pickImage('av', f); };
-/* ajustar de nuevo: usa la imagen original recién elegida, o descarga la actual */
-$('#edBnAdj').onclick = async () => {
-  try {
-    let src = ed.bn && ed.bn.src;
-    if (!src) {
-      const old = profCache[user.id] || {};
-      const r = await fetch(bnUrl({ user_id: user.id, banner_v: old.banner_v }));
-      if (!r.ok) throw new Error(T('No se pudo cargar el banner actual.'));
-      src = await r.blob();
-    }
-    pickImage('bn', src, true);
-  } catch (err) { toast(err.message || String(err)); }
-};
-$('#edBnDel').onclick = () => { if (ed.bn) URL.revokeObjectURL(ed.bn.url); ed.bn = null; paintEd(); };
-$('#edAvDel').onclick = () => { if (ed.av) URL.revokeObjectURL(ed.av.url); ed.av = null; paintEd(); };
-
-$('#pfForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const btn = $('#pfSave'); btn.disabled = true;
-  try {
-    const old = profCache[user.id] || {};
-    const name = clean($('#pfName').value), bio = cleanBio($('#pfBio').value), so = parseSocial($('#pfSocial').value);
-    if (name.length < 2 || name.length > MAX_AUTHOR) throw new Error('El nombre debe tener de 2 a ' + MAX_AUTHOR + ' caracteres.');
-    if (bio.length > BIO_MAX) throw new Error('La descripción admite hasta ' + BIO_MAX + ' caracteres.');
-    const row = { user_id: user.id, name, bio: bio || null, social_url: so ? so.url : null, color: colorSel(), bg_color: edTheme.bg, bd_color: edTheme.bd, btn_color: edTheme.bt,
-      avatar_v: old.avatar_v || null, banner_v: old.banner_v || null, updated_at: new Date().toISOString() };
-    for (const [kind, bucket, field] of [['av', 'avatars', 'avatar_v'], ['bn', 'banners', 'banner_v']]) {
-      const path = user.id + '.webp';
-      if (ed[kind]) {
-        const up = await sb.storage.from(bucket).upload(path, ed[kind].blob, { contentType: 'image/webp', upsert: true, cacheControl: '31536000' });
-        if (up.error) throw up.error;
-        row[field] = Date.now();
-      } else if (ed[kind] === null && old[field]) {
-        const r = await sb.storage.from(bucket).remove([path]);
-        if (r.error) throw r.error;
-        row[field] = null;
-      }
-    }
-    const { error } = await sb.from('profiles').upsert(row);
-    if (error) throw error;
-    profCache[user.id] = { ...old, ...row }; closeEdit(); toast(T('Perfil guardado.'));
-    showProfile(user.id);
-  } catch (err) { toast('No se pudo guardar: ' + (err.message || err)); }
-  btn.disabled = false;
-});
-
-/* ----- insignias de perfil ----- */
-let BADGES = null, badgeErr = ''; // id -> insignia (catálogo pequeño)
-const sqlHint = m => /schema cache|does not exist|relation/i.test(m || '') ? ' (¿ya ejecutaste el SQL de insignias en Supabase?)' : '';
-async function loadBadges(force) {
-  if (BADGES && !force) return BADGES;
-  const { data, error } = await sb.from('badges').select('*');
-  if (error) { badgeErr = error.message; BADGES = BADGES || {}; return BADGES; }
-  badgeErr = ''; BADGES = {}; (data || []).forEach(b => BADGES[b.id] = b);
-  return BADGES;
-}
-function badgeIcon(b) {
-  const src = sb.storage.from('badges').getPublicUrl(b.id + '.png').data.publicUrl + '?v=' + (b.icon_v || 1);
-  return h('img', { class: 'bdg-ic', src, alt: '', decoding: 'async', loading: 'lazy', onerror: ev => ev.target.replaceWith(h('div', { class: 'bdg-ic ph' }, '★')) });
-}
-const HEX_RE = /^#[0-9a-f]{6}$/i;
-function badgeStyle(b) {
-  const c = b && b.color;
-  return c && HEX_RE.test(c) ? 'background:linear-gradient(135deg,' + c + '66,' + c + '26),rgba(36,16,56,.85);border-color:' + c : '';
-}
-function badgeInfo(b) {
-  return h('div', { class: 'bdg-tx' }, h('b', {}, b.name), h('span', {}, b.description || (b.kind === 'achievement' ? 'Logro' : 'Comunidad')));
-}
-function badgeRow(p, uid) {
-  const mine = !!user && user.id === uid;
-  const slots = [1, 2].map(n => {
-    const b = p && BADGES && BADGES[p['badge' + n]];
-    if (b) return h('div', Object.assign({ class: 'bdg' + (mine ? ' mine' : ''), title: b.description || b.name, style: badgeStyle(b) }, mine ? { onclick: () => openBadgePick(n) } : {}), badgeIcon(b), badgeInfo(b));
-    return mine ? h('button', { class: 'bdg add', type: 'button', onclick: () => openBadgePick(n) }, h('span', { class: 'bdg-plus' }, '+'), 'Añadir insignia') : null;
-  });
-  return slots.some(Boolean) ? h('div', { class: 'pf-badges' }, slots) : null;
-}
-let bdSlot = 0;
-async function openBadgePick(slot) {
-  if (!user) return;
-  bdSlot = slot;
-  $('#bdModal').classList.add('on');
-  $('#bdHint').textContent = 'Casilla ' + slot + ' de 2. Elige una de tus insignias.';
-  const grid = $('#bdGrid');
-  grid.replaceChildren(h('small', { class: 'hint' }, 'Cargando…'));
-  await loadBadges(!BADGES || !Object.keys(BADGES).length);
-  if (badgeErr) { grid.replaceChildren(h('small', { class: 'hint' }, 'No se pudo cargar el catálogo: ' + badgeErr + sqlHint(badgeErr))); return; }
-  const { data, error } = await sb.from('user_badges').select('badge_id').eq('user_id', user.id);
-  if (error) { grid.replaceChildren(h('small', { class: 'hint' }, 'No se pudieron cargar tus insignias: ' + error.message + sqlHint(error.message))); return; }
-  const p = profCache[user.id] || {}, other = p['badge' + (slot === 1 ? 2 : 1)];
-  const ids = (data || []).map(r => r.badge_id).filter(id => BADGES[id] && id !== other);
-  grid.replaceChildren(...(ids.length ? ids.map(id => h('button', { class: 'bdg pick' + (p['badge' + slot] === id ? ' sel' : ''), type: 'button', style: badgeStyle(BADGES[id]), onclick: () => setBadge(id) }, badgeIcon(BADGES[id]), badgeInfo(BADGES[id])))
-    : [h('small', { class: 'hint' }, 'Aún no tienes insignias para mostrar.')]));
-}
-async function setBadge(id) {
-  const old = profCache[user.id] || {};
-  const name = old.name || (works.find(w => w.user_id === user.id) || {}).author || 'Artista';
-  const row = { user_id: user.id, name, color: old.color || 0, ['badge' + bdSlot]: id, updated_at: new Date().toISOString() };
-  const { error } = await sb.from('profiles').upsert(row);
-  if (error) { toast('No se pudo guardar la insignia: ' + (error.message || error)); return; }
-  profCache[user.id] = { ...old, ...row };
-  $('#bdModal').classList.remove('on'); showProfile(user.id);
-}
-$('#bdNone').onclick = () => setBadge(null);
-$('#bdClose').onclick = () => $('#bdModal').classList.remove('on');
-
-/* ----- admin de insignias ----- */
-const bdaUid = () => { const t = $('#bdaUid').value.trim(); return UUID_RE.test(t) ? t : $('#bdaUser').value; };
-async function loadBdAdmin() {
-  if (!isAdmin) return;
-  await loadBadges(true);
-  const { data: ps } = await sb.from('profiles').select('user_id,name');
-  const map = new Map();
-  (ps || []).forEach(p => map.set(p.user_id, p.name || ''));
-  works.forEach(w => { if (w.user_id && !map.get(w.user_id)) map.set(w.user_id, w.author || ''); });
-  const sel = $('#bdaUser'), keep = sel.value;
-  sel.replaceChildren(...[...map].sort((a, b) => a[1].localeCompare(b[1])).map(([id, n]) => h('option', { value: id }, (n || 'Sin nombre') + ' · ' + id.slice(0, 8))));
-  if (keep && map.has(keep)) sel.value = keep;
-  const all = Object.values(BADGES), by = k => all.filter(b => b.kind === k).sort((a, b) => a.name.localeCompare(b.name));
-  $('#bdaBadge').replaceChildren(
-    h('optgroup', { label: 'Comunidad' }, by('community').map(b => h('option', { value: b.id }, b.name))),
-    h('optgroup', { label: 'Logros' }, by('achievement').map(b => h('option', { value: b.id }, b.name))));
-  bdaRenderCat(); bdaRefresh();
-  if (badgeErr) toast('Insignias: ' + badgeErr + sqlHint(badgeErr));
-}
-async function bdaRefresh() {
-  const uid = bdaUid(), box = $('#bdaOwned');
-  if (!uid) { box.replaceChildren(); return; }
-  const { data, error } = await sb.from('user_badges').select('badge_id').eq('user_id', uid);
-  if (error) { box.replaceChildren(h('small', { class: 'hint' }, 'Error: ' + error.message)); return; }
-  box.replaceChildren(...(data || []).map(r => h('span', { class: 'bda-chip' }, (BADGES[r.badge_id] || { name: r.badge_id }).name,
-    h('button', { type: 'button', title: 'Quitar', onclick: async () => {
-      const { error } = await sb.from('user_badges').delete().eq('user_id', uid).eq('badge_id', r.badge_id);
-      if (error) { toast('Error: ' + error.message); return; }
-      delete profCache[uid]; bdaRefresh();
-    } }, '✕'))));
-  if (!data || !data.length) box.append(h('small', { class: 'hint' }, 'Este usuario no tiene insignias.'));
-}
-$('#bdaUser').addEventListener('change', bdaRefresh);
-$('#bdaUid').addEventListener('change', bdaRefresh);
-$('#bdaGive').onclick = async ev => {
-  const uid = bdaUid(), badge = $('#bdaBadge').value;
-  if (!uid || !badge) { toast(T('Elige un usuario y una insignia.')); return; }
-  ev.target.disabled = true;
-  const { error } = await sb.from('user_badges').insert({ user_id: uid, badge_id: badge });
-  ev.target.disabled = false;
-  if (error) { toast(error.code === '23505' ? 'Ya tiene esa insignia.' : 'No se pudo dar la insignia: ' + error.message); return; }
-  toast(T('Insignia otorgada.')); delete profCache[uid]; bdaRefresh();
-};
-let bdaIconFor = null;
-function bdaRenderCat() {
-  const list = Object.values(BADGES || {}).sort((a, b) => a.kind.localeCompare(b.kind) || a.name.localeCompare(b.name));
-  const saveColor = async (b, c) => {
-    const { error } = await sb.from('badges').update({ color: c }).eq('id', b.id);
-    if (error) { toast('No se pudo guardar el color: ' + error.message + sqlHint(error.message)); return; }
-    b.color = c; toast(c ? 'Color guardado.' : 'Color quitado.'); bdaRenderCat();
-  };
-  $('#bdaCat').replaceChildren(...list.map(b => h('div', { class: 'bdg', style: 'max-width:none;margin-bottom:8px;' + badgeStyle(b) }, badgeIcon(b), badgeInfo(b),
-    h('div', { style: 'margin-left:auto;display:flex;gap:6px;align-items:center;flex:none' },
-      h('input', { type: 'color', value: b.color && HEX_RE.test(b.color) ? b.color : '#a58bd6', title: 'Color del contenedor', style: 'width:34px;height:34px;border:0;background:none;padding:0;cursor:pointer', onchange: ev => saveColor(b, ev.target.value.toLowerCase()) }),
-      b.color ? h('button', { type: 'button', class: 'btn', title: 'Quitar color', onclick: () => saveColor(b, null) }, '✕') : null,
-      h('button', { type: 'button', class: 'btn', onclick: () => { bdaIconFor = b; $('#bdaFile').click(); } }, 'Icono')))));
-}
-$('#bdaFile').addEventListener('change', async ev => {
-  const f = ev.target.files[0], b = bdaIconFor; ev.target.value = '';
-  if (!f || !b) return;
-  if (f.type !== 'image/png') { toast(T('El icono debe ser PNG.')); return; }
-  if (f.size > 30 * 1024) { toast('El icono pesa ' + Math.round(f.size / 1024) + ' KB; el máximo es 30 KB.'); return; }
-  const up = await sb.storage.from('badges').upload(b.id + '.png', f, { contentType: 'image/png', upsert: true, cacheControl: '31536000' });
-  if (up.error) { toast(T('No se pudo subir: ') + up.error.message); return; }
-  const v = Date.now();
-  const { error } = await sb.from('badges').update({ icon_v: v }).eq('id', b.id);
-  if (error) { toast('Subido, pero no se pudo actualizar: ' + error.message); return; }
-  b.icon_v = v; toast(T('Icono actualizado.')); bdaRenderCat();
-});
-
-
-/* ----- colores del perfil (solo al entrar a ese perfil) ----- */
-let edTheme = { bg: null, bd: null, bt: null };
-function readableBg(hex) {
-  let [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), k = 0;
-  while ((0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > 0.45 && k++ < 30) { r *= .92; g *= .92; b *= .92; }
-  return '#' + [r, g, b].map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
-}
-function applyProfileTheme(p) {
-  const sec = $('#v-profile');
-  if (p && HEX_RE.test(p.bg_color || '')) document.body.style.background = readableBg(p.bg_color);
-  else document.body.style.removeProperty('background');
-  if (p && HEX_RE.test(p.bd_color || '')) { sec.style.setProperty('--pbd', p.bd_color); sec.setAttribute('data-pbd', ''); }
-  else { sec.style.removeProperty('--pbd'); sec.removeAttribute('data-pbd'); }
-  if (p && HEX_RE.test(p.btn_color || '')) {
-    const c = p.btn_color, lum = (0.2126 * parseInt(c.slice(1, 3), 16) + 0.7152 * parseInt(c.slice(3, 5), 16) + 0.0722 * parseInt(c.slice(5, 7), 16)) / 255;
-    sec.style.setProperty('--pbtn', c); sec.style.setProperty('--pbtnt', lum > 0.55 ? '#241038' : '#ffffff'); sec.setAttribute('data-pbtn', '');
-  } else { sec.style.removeProperty('--pbtn'); sec.style.removeProperty('--pbtnt'); sec.removeAttribute('data-pbtn'); }
-}
-function paintTheme(preview) {
-  $('#pfBgCol').value = edTheme.bg || '#7a5cb0';
-  $('#pfBdCol').value = edTheme.bd || '#a58bd6';
-  $('#pfBgClr').style.display = edTheme.bg ? '' : 'none';
-  $('#pfBdClr').style.display = edTheme.bd ? '' : 'none';
-  $('#pfBtCol').value = edTheme.bt || '#5b3f94';
-  $('#pfBtClr').style.display = edTheme.bt ? '' : 'none';
-  if (preview) applyProfileTheme({ bg_color: edTheme.bg, bd_color: edTheme.bd, btn_color: edTheme.bt });
-}
-$('#pfBgCol').addEventListener('input', e => { edTheme.bg = e.target.value.toLowerCase(); paintTheme(true); });
-$('#pfBdCol').addEventListener('input', e => { edTheme.bd = e.target.value.toLowerCase(); paintTheme(true); });
-$('#pfBgClr').onclick = () => { edTheme.bg = null; paintTheme(true); };
-$('#pfBdClr').onclick = () => { edTheme.bd = null; paintTheme(true); };
-$('#pfBtCol').addEventListener('input', e => { edTheme.bt = e.target.value.toLowerCase(); paintTheme(true); });
-$('#pfBtClr').onclick = () => { edTheme.bt = null; paintTheme(true); };
-
-/* ----- inicio ----- */
-(async () => {
-  await loadWorks(); loadProfiles();
-  route(); window.addEventListener('hashchange', route);
-  const { data } = await sb.auth.getSession();
-  if (data.session) onSession(data.session);
-})();
-</script>
 </body>
 </html>
