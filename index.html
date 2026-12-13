@@ -19,7 +19,7 @@ body.nsfwmode .sw{background:#7a1620}
 body.nsfwmode .btn{background:#7a1620}body.nsfwmode .btn:hover{background:#9b1f2c}
 body.nsfwmode .btn.primary{background:#ffe3e3;color:#4a0d14;border-color:#ffe3e3}
 body.nsfwmode .banner{background:#4a0d14;border-color:#b3262e;color:#ffdcdc}
-/* con imagen: proporción 3:1 (1500×500), alto máximo 300px; si la pantalla es muy ancha se recorta arriba y abajo */
+/* with image: 3:1 ratio (1500×500), max height 300px; if the screen is very wide it gets cropped top and bottom */
 .banner.has-img{height:auto;aspect-ratio:3/1;max-width:900px;max-height:300px;margin-left:auto;margin-right:auto;padding:0;display:block}
 .banner.has-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 body.nsfwmode .tags,body.nsfwmode .empty,body.nsfwmode .cap span{color:#ffcccc}
@@ -86,7 +86,7 @@ body.nsfwmode .profres .lbl{color:#ffcccc}
 .panel ul{padding-left:18px;line-height:1.6}
 .names{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.names span{border:1px solid #a58bd6;border-radius:999px;padding:5px 13px;background:rgba(36,16,56,.5);font-size:14px}
 body.nsfwmode .names span{border-color:#b3262e;background:rgba(30,4,8,.6)}
-/* DONADORES: galería de mecenas */
+/* DONORS: supporters gallery */
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 18px;margin:16px 0 6px;padding:34px 18px 22px;border-radius:10px;border:1px solid #a58bd6;background:radial-gradient(ellipse at 50% 0,rgba(165,139,214,.22),transparent 65%),rgba(20,8,34,.55);box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
 .fr{position:relative;display:flex;flex-direction:column;align-items:center;transform:rotate(var(--r,0deg));transform-origin:50% -26px}
 .fr .nail{position:absolute;top:-30px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#d8cfe8;box-shadow:0 1px 2px rgba(0,0,0,.6)}
@@ -174,11 +174,11 @@ body.nsfwmode .fr.g3 .fr-f,body.nsfwmode .fr.g3 .fr-p,body.nsfwmode .fr.g3 .fr-n
 .lba{color:#d9c8f5;margin:2px 0 4px}
 .lbh{font-size:12px;color:#d9c8f5;margin-top:8px}
 .lbacts{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}.lbacts a.btn:hover{text-decoration:none}
-/* perfiles */
+/* profiles */
 .pf{max-width:760px;margin:16px auto 0;padding:0 8px}
 .pf-top{aspect-ratio:3/1;max-height:260px;width:100%;border-radius:12px 12px 0 0;background-size:cover;background-position:center;background-repeat:no-repeat}
 .pf-info .bio{white-space:pre-wrap}
-/* editor de perfil (estilo X) */
+/* profile editor (X style) */
 #pfModal{align-items:flex-start;overflow-y:auto}
 #pfModal .panel{max-width:600px;padding:0;margin:auto;overflow:hidden}
 .ed-head{display:flex;align-items:center;gap:12px;padding:12px 16px}
@@ -197,7 +197,7 @@ body.nsfwmode .fr.g3 .fr-f,body.nsfwmode .fr.g3 .fr-p,body.nsfwmode .fr.g3 .fr-n
 .ed-cnt{float:right;font-size:12px;color:#d9c8f5}
 .panel textarea{width:100%;min-height:92px;resize:vertical;padding:10px 12px;border-radius:8px;border:0;background:#f6efff;color:#241038;font:inherit;line-height:1.4}
 .ed-btnrow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-/* recortador */
+/* cropper */
 .cr-wrap{position:relative;margin:0 auto;overflow:hidden;border-radius:8px;background:#000;touch-action:none;cursor:grab}
 .cr-wrap:active{cursor:grabbing}
 .cr-wrap canvas{display:block}
@@ -215,7 +215,7 @@ body.nsfwmode .fr.g3 .fr-f,body.nsfwmode .fr.g3 .fr-p,body.nsfwmode .fr.g3 .fr-n
 body.nsfwmode .av{border-color:#150508}
 .pf-info{padding:8px 18px 14px}
 .pf-info h2{margin:0}.pf-info p{margin:6px 0;line-height:1.5;overflow-wrap:anywhere}
-/* insignias de perfil */
+/* profile badges */
 .pf-badges{display:flex;gap:10px;flex-wrap:wrap;padding:0 18px 18px}
 .bdg{flex:1 1 220px;max-width:330px;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid #a58bd6;background:rgba(36,16,56,.6);color:#fff;text-align:left;font:inherit}
 .bdg-ic{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;background:rgba(0,0,0,.25)}
@@ -247,7 +247,7 @@ body.nsfwmode .av{border-color:#150508}
 .cols input{position:absolute;opacity:0}
 .cdot{width:30px;height:30px;border-radius:50%;display:block;border:2px solid transparent}
 .cols input:checked+.cdot{border-color:#fff;box-shadow:0 0 0 2px #241038}
-/* ---------- adaptación a tablet y celular ---------- */
+/* ---------- tablet and phone adaptation ---------- */
 html{-webkit-text-size-adjust:100%}
 body{overflow-x:hidden}
 .nav a{display:inline-block}
@@ -265,7 +265,7 @@ body{overflow-x:hidden}
 @media (max-width:560px){
   .feed{--cols:2;gap:8px;margin:0 8px 28px}
   .card{margin-bottom:8px}
-  /* barra superior: 3 filas, sin pegarse a la pantalla para no tapar el contenido */
+  /* top bar: 3 rows, not stuck to the screen so it doesn't cover the content */
   .bar{position:static;margin:8px 8px 0;padding:10px 12px;gap:10px;border-radius:22px}
   .logo{font-size:22px}
   .sw{margin-left:auto;padding:8px 12px}
@@ -276,7 +276,7 @@ body{overflow-x:hidden}
   .banner.has-img{height:auto;max-width:none;max-height:none;margin:10px 8px}
   .tags{margin:0 8px 12px;white-space:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
   .empty{margin:24px 12px}
-  /* formularios: 16px evita el zoom automático de iOS al tocar un campo */
+  /* forms: 16px avoids the iOS auto zoom when you tap a field */
   .panel{margin:12px 10px;padding:16px}
   .panel input[type=text],.panel input[type=email],.panel input[type=password],.panel input[type=file],.tagedit input{font-size:16px}
   .panel .row{flex-wrap:wrap;gap:10px}
@@ -286,10 +286,10 @@ body{overflow-x:hidden}
   .modal .btns .btn{flex:1 1 auto}
   .contactbtns .btn{flex:1 1 auto;text-align:center}
   .toast{bottom:calc(14px + env(safe-area-inset-bottom));width:calc(100vw - 24px);text-align:center}
-  /* moderación */
+  /* moderation */
   .mod-item{flex-direction:column;margin:0 8px 10px}
   .mod-item img{width:100%;height:auto;max-height:280px}
-  /* visor: imagen arriba, datos debajo (no se tapan entre sí) */
+  /* viewer: image on top, info below (so they don't cover each other) */
   .lb.on{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch}
   .lbstage{display:block;padding:0;background:#14082a}
   .lbstage img{display:block;margin:0 auto;max-width:100vw;max-height:68vh;max-height:68dvh;border-radius:0}
@@ -352,7 +352,7 @@ body{overflow-x:hidden}
   <div class="empty" id="empty" style="display:none"></div>
 </section>
 
-<!-- REGLAS -->
+<!-- RULES -->
 <section class="view" id="v-rules">
   <div class="panel rules">
     <h2>Reglas de envío y convivencia</h2>
@@ -423,7 +423,7 @@ body{overflow-x:hidden}
   </div>
 </section>
 
-<!-- SUBIR -->
+<!-- UPLOAD -->
 <section class="view" id="v-upload">
   <div class="panel">
     <h2>Subir Arte</h2>
@@ -454,7 +454,7 @@ body{overflow-x:hidden}
   </div>
 </section>
 
-<!-- CONTACTO (subir arte para visitantes) -->
+<!-- CONTACT (upload art for visitors) -->
 <section class="view" id="v-credits">
   <div class="panel rules">
     <h2>Agradecimientos</h2>
@@ -491,7 +491,7 @@ body{overflow-x:hidden}
   </div>
 </section>
 
-<!-- PERFIL -->
+<!-- PROFILE -->
 <section class="view" id="v-profile">
   <div class="pf" id="pf"></div>
   <main class="feed" id="pfFeed"></main>
@@ -516,7 +516,7 @@ body{overflow-x:hidden}
   </div>
 </section>
 
-<!-- MODERACION -->
+<!-- MODERATION -->
 <section class="view" id="v-mod">
   <div class="panel" style="max-width:520px">
     <h2>Insignias</h2>
@@ -590,7 +590,7 @@ body{overflow-x:hidden}
   </div>
 </div>
 
-<!-- Modal editar perfil -->
+<!-- Edit profile modal -->
 <div class="modal" id="pfModal">
   <div class="panel">
     <form id="pfForm">
@@ -635,7 +635,7 @@ body{overflow-x:hidden}
   </div>
 </div>
 
-<!-- Modal login -->
+<!-- Login modal -->
 <div class="modal" id="authModal">
   <div class="panel">
     <h2 id="authTitle">Entrar</h2>
@@ -657,7 +657,7 @@ body{overflow-x:hidden}
 <footer class="foot">¿Quieres publicar tu arte? Contáctame por
   <a href="https://x.com/Onlynyko" target="_blank" rel="noopener noreferrer">X (@Onlynyko)</a> o por Discord: <b>onlynyko</b>.</footer>
 
-<!-- Visor de imágenes -->
+<!-- Image viewer -->
 <div class="lb" id="lb">
   <button class="lbx" id="lbClose" aria-label="Cerrar">✕</button>
   <div class="lbstage" id="lbStage">
@@ -680,7 +680,7 @@ body{overflow-x:hidden}
 
 <div class="toast" id="toast"></div>
 
-<!-- Modal elegir insignia -->
+<!-- Choose badge modal -->
 <div class="modal" id="bdModal">
   <div class="panel">
     <h2>Elegir insignia</h2>
@@ -695,7 +695,7 @@ body{overflow-x:hidden}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* ====== IDIOMA / LANGUAGE ====== */
+/* ====== LANGUAGE ====== */
 const EN = {"Inicio": "Home", "Reglas": "Rules", "Subir Arte": "Upload art", "Agradecimientos": "Credits", "Mi perfil": "My profile", "Moderación": "Moderation", "Buscar por título, autor o tag...": "Search by title, author or tag...", "Buscar": "Search", "☕ Donaciones": "☕ Donate", "Entrar": "Log in", "Salir": "Log out", "Cerrar": "Close", "Cancelar": "Cancel", "Guardar": "Save", "Quitar": "Remove", "Share My Art! — un espacio para que los artistas compartan su trabajo": "Share My Art! — a space for artists to share their work", "🔞 Modo NSFW +18 — solo contenido para adultos": "🔞 NSFW +18 mode — adult content only", "Imagen": "Image", "JPG, PNG, WebP o GIF. Máx. 15 MB. Mínimo 500 px de lado largo.": "JPG, PNG, WebP or GIF. Max. 15 MB. At least 500 px on the long side.", "Vista previa": "Preview", "Título": "Title", "Autor (tu nombre de artista)": "Author (your artist name)", "Tags (separados por coma)": "Tags (comma-separated)", "De 1 a 8 tags. Cada uno de 2 a 20 caracteres: letras, números, - o _.": "1 to 8 tags. Each 2 to 20 characters: letters, numbers, - or _.", "Red social (opcional)": "Social link (optional)", "Solo se aceptan enlaces de X (Twitter), Instagram o TikTok. Se mostrará con tu obra.": "Only X (Twitter), Instagram or TikTok links are accepted. It will be shown with your artwork.", "Confirmo que la obra es del artista indicado y que no contiene menores ni nada que los aparente.": "I confirm the artwork is by the stated artist and does not contain minors or anything that appears to be a minor.", "Enviar a revisión": "Submit for review", "Subiendo...": "Uploading...", "Por ahora no hay cuentas públicas, para poder ser un": "There are no public accounts for now. To become a", "ARTISTA VERIFICADO": "VERIFIED ARTIST", "por favor escríbeme por cualquiera de estos medios:": "please message me through any of these:", "Discord: onlynyko (copiar)": "Discord: onlynyko (copy)", "Incluye en tu mensaje:": "Include in your message:", "¿Porqué quieres ser Artista Verificado?.": "Why you want to be a Verified Artist.", "Tu": "Your", "nombre de artista.": "artist name.", "Lee las": "Read the", "reglas": "rules", "antes de escribir. Seras contactado a la brevedad para saber si fuiste seleccionado.": "before writing. You will be contacted shortly to let you know if you were selected.", "Contenido para adultos": "Adult content", "Esta opción muestra solo las obras NSFW +18 y oculta las demás. Confirma que tienes 18 años o más y que en tu país es legal ver este contenido.": "This option shows only NSFW +18 works and hides the rest. Confirm that you are 18 or older and that viewing this content is legal in your country.", "Tengo 18 o más": "I am 18 or older", "Editar perfil": "Edit profile", "Cambiar banner": "Change banner", "Ajustar banner": "Adjust banner", "Quitar banner": "Remove banner", "Cambiar foto": "Change photo", "Quitar foto": "Remove photo", "Banner 3:1 (se guarda a 1500×500, máx. 350 KB) · Foto 256×256 (máx. 90 KB). Siempre aptos para todo público.": "Banner 3:1 (saved at 1500×500, max. 350 KB) · Photo 256×256 (max. 90 KB). Always safe for all audiences.", "Nombre de artista": "Artist name", "Descripción": "Description", "Cuéntanos sobre ti…": "Tell us about yourself…", "Color del banner (si no tienes imagen)": "Banner color (if you have no image)", "Colores de tu perfil (solo se ven al entrar a tu perfil)": "Profile colors (only visible on your profile)", "Fondo": "Background", "Bordes": "Borders", "Botones": "Buttons", "Si eliges un fondo muy claro, se oscurece solo para que el texto se lea.": "If you pick a very light background, it darkens automatically so the text stays readable.", "Acceso solo para administración y artistas. Las cuentas las crea un administrador.": "Access for admins and artists only. Accounts are created by an administrator.", "Correo": "Email", "Contraseña": "Password", "¿Olvidaste tu contraseña? Pídele a un administrador que te la cambie.": "Forgot your password? Ask an administrator to change it.", "¿Quieres publicar tu arte? Contáctame por": "Want to post your art? Contact me on", "o por Discord:": "or on Discord:", "Anterior": "Previous", "Siguiente": "Next", "Elegir insignia": "Choose badge", "Sin título": "Untitled", "sin título": "untitled", "por ": "by ", "Por: ": "By: ", "Reportar": "Report", "⚑ Reportar": "⚑ Report", "✕ quitar filtro": "✕ clear filter", "¿Reportar esta obra a moderación?": "Report this artwork to the moderators?", "Gracias, la obra fue reportada.": "Thanks, the artwork was reported.", "Para reportar la obra «": "To report the artwork «", "», escríbeme por X o Discord indicando el motivo.": "», message me on X or Discord with the reason.", "No hay resultados para esa búsqueda.": "No results for that search.", "Aún no hay obras NSFW publicadas.": "No NSFW artworks published yet.", "Aún no hay obras publicadas.": "No artworks published yet.", "No se pudo cargar el feed: ": "Could not load the feed: ", "No se pudo reportar: ": "Could not report: ", "No se pudo subir: ": "Could not upload: ", "Máximo 8 tags.": "Maximum 8 tags.", "Agrega al menos 1 tag.": "Add at least 1 tag.", "El enlace de red social no es válido.": "The social link is not valid.", "El enlace de red social es demasiado largo (máx. 200 caracteres).": "The social link is too long (max. 200 characters).", "El enlace de red social debe empezar con https://": "The social link must start with https://", "El enlace de red social contiene caracteres no permitidos.": "The social link contains invalid characters.", "Solo se aceptan enlaces de X (Twitter), Instagram o TikTok.": "Only X (Twitter), Instagram or TikTok links are accepted.", "Pon el enlace a tu perfil o publicación, no solo al sitio principal.": "Use a link to your profile or post, not just the main site.", "Formato no permitido. Usa JPG, PNG, WebP o GIF.": "Format not allowed. Use JPG, PNG, WebP or GIF.", "La imagen es demasiado grande (máximo 12000 px).": "The image is too large (max. 12000 px).", "La imagen sigue pesando más de 2 MB. Prueba con una más pequeña.": "The image is still over 2 MB. Try a smaller one.", "¡Obra publicada!": "Artwork published!", "¡Listo! Tu obra quedó en revisión y aparecerá cuando sea aprobada.": "Done! Your artwork is under review and will appear once approved.", "Correo o contraseña incorrectos.": "Incorrect email or password.", "Sesión cerrada.": "Logged out.", "Usuario de Discord copiado: onlynyko": "Discord username copied: onlynyko", "Mi usuario de Discord es: onlynyko": "My Discord username is: onlynyko", "No se pudo leer la imagen.": "Could not read the image.", "Arrastra para mover la imagen. ": "Drag to move the image. ", "Este artista aún no tiene obras publicadas.": "This artist has no published artworks yet.", "anónimo": "anonymous", "Quitar tag": "Remove tag", "+ añadir": "+ add", "Cargando...": "Loading..."};
 Object.assign(EN, {"Obras": "Artworks", "Likes recibidos": "Likes received", "Seguidores": "Followers", "Seguir": "Follow", "Siguiendo": "Following", " comentó tu obra «": " commented on your artwork «", " empezó a seguirte.": " started following you.", "Responder": "Reply", "Respondiendo a ": "Replying to ", " respondió a tu comentario en «": " replied to your comment on «", "¿Borrar este comentario y sus respuestas?": "Delete this comment and its replies?", "Compartir": "Share", "Enlace copiado.": "Link copied.", "Copia este enlace:": "Copy this link:", "Obra no encontrada.": "Artwork not found.", "Esta obra es NSFW. Activa el modo NSFW para verla.": "This artwork is NSFW. Turn on NSFW mode to view it.", "Comentarios": "Comments", "Aún no hay comentarios.": "No comments yet.", "Entra a tu cuenta para comentar.": "Log in to comment.", "Escribe un comentario…": "Write a comment…", "Enviar": "Send", "Usuario": "User", "¿Borrar este comentario?": "Delete this comment?", "Cargando…": "Loading…", "No se pudieron cargar los comentarios.": "Could not load comments.", "Borrar": "Delete", "Entra a tu cuenta para dar like.": "Log in to like.", "No tienes notificaciones.": "No notifications.", " le dio like a «": " liked «", "» fue publicada.": "» was published.", "» fue rechazada.": "» was rejected.", "Tu obra «": "Your artwork «", "Razón: ": "Reason: ", "Administración: ": "Admin: ", "Alguien": "Someone", "ahora": "now", "Artistas": "Artists", " obra(s)": " work(s)"});
 Object.assign(EN, {"Reglas de envío y convivencia": "Submission and community rules", "Bienvenido a Share My Art! Para que esto siga siendo un espacio seguro y con buena calidad, cada obra pasa por": "Welcome to Share My Art! To keep this a safe, good-quality space, every artwork goes through", "revisión manual": "manual review", "antes de aparecer. Al enviarme tu arte aceptas estas normas. Intentar saltarse los filtros con tags falsos o descripciones engañosas puede causar que no se vuelva a publicar tu arte.": "before it appears. By sending me your art you accept these rules. Trying to get around the filters with fake tags or misleading descriptions may result in your art not being published again.", "Cómo subir tu arte": "How to upload your art", "Por ahora no hay cuentas públicas: yo apruebo las obras. Si quieres subir arte escríbeme por": "For now there are no public accounts: I approve the artworks myself. If you want to upload art, message me on", "o por Discord (": "or on Discord (", "Pregunta por: \"¿Como puedo ser artista verificado? y con gusto te atendere\".": "Ask: \"How can I become a verified artist?\" and I will gladly help you.", "Seras informado si fuiste aceptado y podras comenzar a subir arte.": "You will be told if you were accepted, and then you can start uploading art.", "1. Conducta y formato": "1. Conduct and format", "Solo arte tuyo.": "Your own art only.", "No subas obras de Pixiv, Twitter, DeviantArt u otros artistas para republicarlas.": "Do not upload works from Pixiv, Twitter, DeviantArt or other artists to repost them.", "Deberas usar tu nombre artístico real": "You must use your real artist name", ": es el que aparecerá como Autor. Suplantar a otros artistas lleva a la lista negra.": ": it is the one that will appear as Author. Impersonating other artists leads to the blacklist.", "Sin contenido de IA.": "No AI content.", "Quedan prohibidas las imágenes generadas con Midjourney, Stable Diffusion, NovelAI o similares.": "Images generated with Midjourney, Stable Diffusion, NovelAI or similar are prohibited.", "Calidad mínima.": "Minimum quality.", "Nada de capturas de pantalla, memes, edits de fotos reales ni fotos oscuras de bocetos. Sube arte digital, o tradicional bien digitalizado.": "No screenshots, memes, edits of real photos or dark photos of sketches. Upload digital art, or traditional art that is well digitized.", "2. Clasificación y tags": "2. Classification and tags", "NSFW obligatorio.": "NSFW is mandatory.", "Si hay desnudez explícita, lencería muy sugerente o situaciones eróticas, avísame al enviarla para marcarla como": "If there is explicit nudity, very suggestive lingerie or erotic situations, tell me when you send it so I can mark it as", ". Si no lo avisas y lo es, se rechaza.": ". If you don't say so and it is, it will be rejected.", "Red social opcional.": "Social link is optional.", "Solo se aceptan enlaces de X (Twitter), Instagram o TikTok, y deben ser tuyos. Los enlaces de otros sitios se rechazan.": "Only X (Twitter), Instagram or TikTok links are accepted, and they must be yours. Links to other sites are rejected.", "Tags reales.": "Real tags.", "Usa solo palabras que describan tu dibujo (oc, fantasy, digital). Llenar de tags sin relación para ganar visibilidad causa el rechazo.": "Use only words that describe your drawing (oc, fantasy, digital). Stuffing in unrelated tags to gain visibility causes rejection.", "3. Contenido prohibido": "3. Prohibited content", "🚨 Categoría A: expulsión inmediata": "🚨 Category A: immediate ban", "Menores o aspecto infantil": "Minors or childlike appearance", "(lolicon, shotacon, cub). Cero tolerancia a contenido erótico o sugerente con menores o con rasgos infantiles, aunque se alegue que son \"ficticios\" o \"milenarios\".": "(lolicon, shotacon, cub). Zero tolerance for erotic or suggestive content involving minors or childlike features, even if they are claimed to be \"fictional\" or \"thousands of years old\".", "Zoofilia y feral sexual.": "Zoophilia and sexual feral content.", "El arte anthro/furry (personajes antropomórficos) se permite; el contenido sexual explícito con animales reales, cuadrúpedos o feral, no.": "Anthro/furry art (anthropomorphic characters) is allowed; explicit sexual content with real animals, quadrupeds or feral is not.", "🩸 Categoría B: violencia grotesca": "🩸 Category B: grotesque violence", "Gore extremo, mutilación y tortura.": "Extreme gore, mutilation and torture.", "Nada de desmembramientos, vísceras expuestas, decapitación o desollamiento detallados. El arte oscuro o de terror se permite si no cae en el morbo anatómico.": "No detailed dismemberment, exposed viscera, decapitation or flaying. Dark or horror art is allowed as long as it doesn't fall into anatomical morbidity.", "Necrofilia.": "Necrophilia.", "Prohibida cualquier interacción erótica o romántica con cadáveres o cuerpos en descomposición.": "Any erotic or romantic interaction with corpses or decomposing bodies is prohibited.", "🤢 Categoría C: escatología y fetiches médicos": "🤢 Category C: scatology and medical fetishes", "Escatología": "Scatology", "(scat, vómito). Prohibido todo contenido centrado en heces o vómito.": "(scat, vomit). All content centered on feces or vomit is prohibited.", "Urofilia": "Urophilia", "(watersports). Prohibido el contenido explícito centrado en orina.": "(watersports). Explicit content centered on urine is prohibited.", "Fetiches médicos extremos.": "Extreme medical fetishes.", "Nada de sondas, agujas o procedimientos invasivos con tintes eróticos.": "No catheters, needles or invasive procedures with erotic overtones.", "🌀 Categoría D: deformación y degradación": "🌀 Category D: deformation and degradation", "Hard vore y canibalismo.": "Hard vore and cannibalism.", "El soft vore caricaturesco se evalúa caso por caso; masticación, desgarro, digestión realista o canibalismo explícito no se aceptan.": "Cartoonish soft vore is evaluated case by case; chewing, tearing, realistic digestion or explicit cannibalism are not accepted.", "Deformación corporal extrema.": "Extreme body deformation.", "Proporciones grotescas e imposibles, inflación hasta romperse o distorsiones masivas del cuerpo.": "Grotesque, impossible proportions, inflation to the point of bursting, or massive body distortions.", "Embarazo extremo.": "Extreme pregnancy.", "Contenido erótico con vientres monstruosos o caricaturas lascivas de la gestación.": "Erotic content with monstrous bellies or lewd caricatures of pregnancy.", "Crueldad psicológica extrema.": "Extreme psychological cruelty.", "Nada que glorifique abusos psicológicos realistas o trauma severo no simulado.": "Nothing that glorifies realistic psychological abuse or severe, non-simulated trauma.", "¿Qué pasa si rechazan mi obra?": "What happens if my artwork is rejected?", "Si rompe las normas de las categorías": "If it breaks the rules of categories", "B, C o D": "B, C or D", ", la obra se rechaza y se elimina.": ", the artwork is rejected and deleted.", "Si es de la": "If it belongs to", "categoría A": "category A", ", se veta al artista de forma permanente y sin previo aviso.": ", the artist is permanently banned without prior notice.", "Cada obra se revisa antes de aparecer, así que puede tardar un poco.": "Each artwork is reviewed before it appears, so it may take a while.", "Si ves algo que rompe las reglas, usa el botón ⚑ para reportarlo.": "If you see something that breaks the rules, use the ⚑ button to report it."});
@@ -705,7 +705,7 @@ function detectLang() {
     const c = String(l).toLowerCase().slice(0, 2);
     if (c === 'es' || c === 'en') return c;
   }
-  return 'es'; // idioma por defecto
+  return 'es'; // default language
 }
 const LANG = detectLang();
 const T = s => (LANG === 'en' && EN[s]) || s;
@@ -737,13 +737,13 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 <script>
-/* ====== CONFIGURACIÓN ====== */
+/* ====== SETTINGS ====== */
 const SUPABASE_URL = 'https://rlukylftywvungehsskj.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_b9V8bbWS2rnOTlq21lqy5Q_8Tq0LdxE'; // clave pública, es seguro tenerla aquí
+const SUPABASE_KEY = 'sb_publishable_b9V8bbWS2rnOTlq21lqy5Q_8Tq0LdxE'; // public key, it's safe to have it here
 const BUCKET = 'art';
-// Valores de la columna works.status. Si en tu SQL usaste otros, cámbialos aquí.
+// Values of the works.status column. If you used other ones in your SQL, change them here.
 const ST = { PENDING: 'pending', APPROVED: 'approved', REJECTED: 'rejected' };
-// Límites (deben coincidir con los del SQL de seguridad)
+// Limits (must match the ones in the security SQL)
 const MAX_TITLE = 60, MAX_AUTHOR = 30, MAX_TAGS = 8, MAX_FILE_MB = 15, MIN_SIDE = 500;
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 const TAG_RE = /^[a-z0-9áéíóúüñ_-]{2,20}$/;
@@ -754,10 +754,10 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = s => document.querySelector(s);
 let user = null, isAdmin = false, works = [];
 const BANNER_TXT = document.querySelector('#banner').textContent;
-/* Banners aleatorios: carpeta bannersSFW/ con 1.png, 2.png, 3.png… y carpeta bannersNSFW/ con 1.png, 2.png…  (1500×500).
-   Numeración seguida, sin saltos (la búsqueda se detiene en el primer número que no exista).
-   Cada visita elige uno al azar distinto al de la visita anterior. Si la carpeta está vacía usa sfwbanner.* / nsfwbanner.*
-   de la raíz; si tampoco hay, deja el texto. */
+/* Random banners: bannersSFW/ folder with 1.png, 2.png, 3.png… and bannersNSFW/ folder with 1.png, 2.png…  (1500×500).
+   Numbering in order, no gaps (the search stops at the first number that doesn't exist).
+   Each visit picks a random one different from the previous visit. If the folder is empty it uses sfwbanner.* / nsfwbanner.*
+   from the root; if there isn't one either, it leaves the text. */
 const BANNER_EXT = ['png', 'jpg', 'jpeg', 'webp'], BANNER_DIRS = { sfw: 'bannersSFW/', nsfw: 'bannersNSFW/' }, BANNER_MAX = 50;
 const bannerLists = {}, bannerPick = {};
 const fileExists = src => fetch(src, { method: 'HEAD' }).then(r => r.ok).catch(() => false);
@@ -779,12 +779,12 @@ function listBanners(key) {
   return bannerLists[key];
 }
 async function pickBanner(key) {
-  if (key in bannerPick) return bannerPick[key];            // ya elegido en esta visita
+  if (key in bannerPick) return bannerPick[key];            // already picked on this visit
   const list = await listBanners(key);
   let pick = null;
   if (list.length) {
     let last = null; try { last = localStorage.getItem('smaBn_' + key); } catch (e) {}
-    const opts = list.length > 1 ? list.filter(x => x !== last) : list;   // nunca el mismo que la vez anterior
+    const opts = list.length > 1 ? list.filter(x => x !== last) : list;   // never the same one as last time
     pick = opts[Math.floor(Math.random() * opts.length)];
     try { localStorage.setItem('smaBn_' + key, pick); } catch (e) {}
   }
@@ -793,7 +793,7 @@ async function pickBanner(key) {
 async function setBanner(on) {
   const el = document.querySelector('#banner');
   const src = await pickBanner(on ? 'nsfw' : 'sfw');
-  if (document.body.classList.contains('nsfwmode') !== on) return; // el modo cambió mientras cargaba
+  if (document.body.classList.contains('nsfwmode') !== on) return; // the mode changed while it was loading
   if (src) {
     const img = document.createElement('img');
     img.src = src; img.decoding = 'async';
@@ -822,23 +822,23 @@ function toast(msg) {
   clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = 'none', 4500);
 }
 function imgUrl(path) { return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl; }
-/* miniatura ligera para el feed; si no existe (obras viejas) cae a la imagen completa */
+/* light thumbnail for the feed; if it doesn't exist (old works) it falls back to the full image */
 const thumbPath = path => path.replace(/\.\w+$/, '_t.webp');
-/* recuerda qué obras no tienen miniatura para no volver a pedirla (los 404 no se guardan en caché) */
+/* remembers which works have no thumbnail so it doesn't ask for it again (404s don't get cached) */
 const noThumb = new Set();
 function thumbImg(path, attrs) {
   const im = h('img', Object.assign({ src: imgUrl(noThumb.has(path) ? path : thumbPath(path)), loading: 'lazy', decoding: 'async',
     onerror: ev => { const im = ev.target;
       if (!im.dataset.full) { noThumb.add(path); im.dataset.full = 1; im.src = imgUrl(path); }
       else if (!im.dataset.retry) { im.dataset.retry = 1; setTimeout(() => { im.src = imgUrl(path) + '?r=' + Date.now(); }, 1500); } } }, attrs));
-  /* mientras no carga, ocupa espacio (3:4) para que lazy no descargue todo de golpe */
+  /* while it loads, it takes up space (3:4) so lazy doesn't download everything at once */
   im.addEventListener('load', () => im.classList.add('ok'));
   return im;
 }
 function store(k, v) { try { v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch (e) {} }
 function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 
-/* ----- vistas ----- */
+/* ----- views ----- */
 function go(view) {
   if (view === 'upload' && !user) { view = 'contact'; $('#contactNote').style.display = 'none'; }
   if (view === 'mod' && !isAdmin) return;
@@ -868,7 +868,7 @@ async function loadProfiles() {
   paintDonors();
   if (query) renderFeed();
 }
-/* Donadores: enlaza cada marco con su perfil (por nombre) y muestra su foto real */
+/* Donors: links each frame to their profile (by name) and shows their real photo */
 function donorProfile(name) {
   const n = (name || '').trim().toLowerCase();
   const p = allProfiles.find(x => (x.name || '').trim().toLowerCase() === n);
@@ -891,7 +891,7 @@ function openDonor(el) {
 }
 document.addEventListener('click', e => { const el = e.target.closest('.fr[data-donor]'); if (el) openDonor(el); });
 document.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const el = e.target.closest && e.target.closest('.fr[data-donor]'); if (el) { e.preventDefault(); openDonor(el); } });
-/* perfiles cuyo nombre (o el autor de alguna obra) coincide con la búsqueda */
+/* profiles whose name (or the author of some work) matches the search */
 function matchProfiles(q) {
   if (!q) return [];
   const found = new Map();
@@ -941,7 +941,7 @@ function renderFeed() {
   feed._cards = list.map((w, i) => card(w, i, list));
   layoutFeed(feed);
 }
-/* masonry en columnas: cada tarjeta va a la columna más baja, sin huecos a la derecha */
+/* masonry in columns: each card goes to the lowest column, no gaps on the right */
 let lastCols = 0, layoutT = 0;
 const feedCols = f => Math.max(1, parseInt(getComputedStyle(f || $('#feed')).getPropertyValue('--cols')) || 1);
 function layoutFeed(feed) {
@@ -985,7 +985,7 @@ async function report(id) {
   else toast(T(T('Gracias, la obra fue reportada.')));
 }
 
-/* ----- validación y tags ----- */
+/* ----- validation and tags ----- */
 const clean = v => v.replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim();
 function parseTags(str) {
   const out = [];
@@ -998,7 +998,7 @@ function parseTags(str) {
   if (out.length > MAX_TAGS) throw new Error(T('Máximo 8 tags.'));
   return out;
 }
-/* red social: solo X, Instagram o TikTok, siempre por https */
+/* social link: only X, Instagram or TikTok, always over https */
 function parseSocial(str) {
   str = clean(str || '');
   if (!str) return null;
@@ -1027,7 +1027,7 @@ function updCounters() {
 document.querySelectorAll('[data-count]').forEach(el => $('#' + el.dataset.count).addEventListener('input', updCounters));
 updCounters();
 
-/* editor de tags (solo admins; la base de datos también lo exige) */
+/* tag editor (admins only; the database also enforces it) */
 function tagEditor(w, onDone) {
   const box = h('div', { class: 'tagedit' });
   async function save(tags) {
@@ -1053,7 +1053,7 @@ function tagEditor(w, onDone) {
   draw(); return box;
 }
 
-/* ----- visor de imágenes ----- */
+/* ----- image viewer ----- */
 let lbI = -1, lbId = null;
 function openLb(i) {
   if (i < 0 || i >= lbList.length) return;
@@ -1077,7 +1077,7 @@ function openLb(i) {
   if (cmWorkId !== w.id) { cmWorkId = w.id; clearReply(); $('#cmInput').value = ''; $('#cmInput').style.height = ''; $('#lbScroll').scrollTop = 0; $('#lb').scrollTop = 0; loadComments(w.id); }
   cmChrome();
 }
-/* ----- comentarios ----- */
+/* ----- comments ----- */
 let cmWorkId = null, cmData = [], cmReply = null;
 const cmCache = new Map(); // work_id -> { t, data }
 function cmChrome() {
@@ -1168,13 +1168,13 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowLeft') navLb(-1); else if (e.key === 'ArrowRight') navLb(1);
 });
 
-/* ----- contacto ----- */
+/* ----- contact ----- */
 $('#copyDiscord').onclick = async () => {
   try { await navigator.clipboard.writeText('onlynyko'); toast(T('Usuario de Discord copiado: onlynyko')); }
   catch (e) { toast(T('Mi usuario de Discord es: onlynyko')); }
 };
 
-/* ----- búsqueda y NSFW ----- */
+/* ----- search and NSFW ----- */
 $('#search').addEventListener('input', e => {
   query = e.target.value.trim();
   if ($('#v-profile').classList.contains('on')) go('feed');
@@ -1209,13 +1209,13 @@ $('#authForm').addEventListener('submit', async e => {
 $('#authBtn').onclick = async () => {
   if (user) { await sb.auth.signOut(); toast(T('Sesión cerrada.')); } else openAuth();
 };
-/* ----- iconos PNG (carpeta img/ junto a index.html). Si falta alguno se muestra el emoji ----- */
+/* ----- PNG icons (img/ folder next to index.html). If one is missing the emoji is shown ----- */
 const ICON = { like: 'img/heart.png', likeOn: 'img/heart-on.png', bell: 'img/bell.png',
   share: 'img/share.png', report: 'img/report.png', nComment: 'img/n-comment.png', nFollow: 'img/n-follow.png', nReply: 'img/n-reply.png', nLike: 'img/n-like.png', nOk: 'img/n-ok.png', nNo: 'img/n-no.png', nAdmin: 'img/n-admin.png' };
 function icon(key, fallback) {
   return h('img', { class: 'ic-img', 'data-ic': key, src: ICON[key], alt: '', draggable: 'false', onerror: ev => ev.target.replaceWith(document.createTextNode(fallback)) });
 }
-/* ----- compartir ----- */
+/* ----- share ----- */
 async function shareWork(w) {
   const url = location.href.split('#')[0] + '#w/' + w.id;
   const data = { title: w.title || 'Share My Art!', text: (w.title || '') + (w.author ? ' — ' + w.author : ''), url };
@@ -1254,7 +1254,7 @@ async function toggleLike(w) {
   if (r.error && !/duplicate/i.test(r.error.message)) { apply(!had); toast('Error: ' + r.error.message); }
 }
 
-/* ----- notificaciones ----- */
+/* ----- notifications ----- */
 let notifs = [], notifCh = null, actx = null;
 const AC = window.AudioContext || window.webkitAudioContext;
 document.addEventListener('pointerdown', () => { try { actx = actx || new AC(); actx.resume(); } catch (e) {} }, { once: true });
@@ -1337,8 +1337,8 @@ async function onSession(session) {
   startNotifs(); loadMyLikes();
   if ($('#v-profile').classList.contains('on')) showProfile(curUid);
 }
-/* Supabase vuelve a avisar "SIGNED_IN" cada vez que regresas a la pestaña;
-   solo re-dibujamos si de verdad cambió el usuario (entrar/salir de cuenta) */
+/* Supabase notifies "SIGNED_IN" again every time you come back to the tab;
+   we only redraw if the user really changed (logging in/out) */
 let lastUid;
 sb.auth.onAuthStateChange((_ev, session) => {
   const uid = session ? session.user.id : null;
@@ -1347,7 +1347,7 @@ sb.auth.onAuthStateChange((_ev, session) => {
   setTimeout(() => onSession(session), 0);
 });
 
-/* ----- subir ----- */
+/* ----- upload ----- */
 $('#upFile').addEventListener('change', e => {
   const f = e.target.files[0], p = $('#upPrev');
   if (!f) { p.style.display = 'none'; return; }
@@ -1412,7 +1412,7 @@ $('#upForm').addEventListener('submit', async e => {
   btn.disabled = false; btn.textContent = T('Enviar a revisión');
 });
 
-/* ----- añadir usuario (solo admins; la verificación real la hace la Edge Function) ----- */
+/* ----- add user (admins only; the real check is done by the Edge Function) ----- */
 function genPass() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
   const r = crypto.getRandomValues(new Uint32Array(12));
@@ -1443,9 +1443,9 @@ $('#newUserForm').addEventListener('submit', async e => {
   toast(T('Usuario creado.'));
 });
 
-/* ----- moderación ----- */
-/* Admin: crea la miniatura (_t.webp) de cada obra que aún no tiene. Es seguro repetirlo:
-   solo procesa las que faltan y nunca toca la imagen original. */
+/* ----- moderation ----- */
+/* Admin: creates the thumbnail (_t.webp) of every work that doesn't have one yet. Safe to run again:
+   it only processes the missing ones and never touches the original image. */
 async function genThumbs() {
   const btn = $('#thumbBtn'), msg = $('#thumbMsg');
   if (!isAdmin) return;
@@ -1480,8 +1480,8 @@ async function genThumbs() {
   btn.disabled = false;
 }
 $('#thumbBtn').addEventListener('click', genThumbs);
-/* Admin: vuelve a descargar SOLO los íconos PNG de img/ (ignora la caché) y los repinta.
-   No toca obras, miniaturas, avatares ni nada más. */
+/* Admin: downloads ONLY the PNG icons in img/ again (ignores the cache) and repaints them.
+   It doesn't touch works, thumbnails, avatars or anything else. */
 async function reloadIcons() {
   const btn = $('#icBtn'), msg = $('#icMsg');
   if (!isAdmin) return;
@@ -1491,9 +1491,9 @@ async function reloadIcons() {
   await Promise.all(Object.values(ICON).map(async u => {
     try { const r = await fetch(u, { cache: 'reload' }); r.ok ? ok++ : fail++; } catch (e) { fail++; }
   }));
-  /* los <img> ya en pantalla: les cambio el src con ?v= para que muestren el nuevo al instante */
+  /* the <img> already on screen: I change their src with ?v= so they show the new one right away */
   document.querySelectorAll('img.ic-img[data-ic]').forEach(im => { im.src = ICON[im.dataset.ic] + '?v=' + bust; });
-  /* los que habían caído al emoji (porque el PNG faltaba) se vuelven a pintar */
+  /* the ones that had fallen back to the emoji (because the PNG was missing) get painted again */
   document.querySelectorAll('[data-like]').forEach(paintLike);
   $('#bellIc').replaceChildren(icon('bell', '🔔'));
   msg.textContent = 'Listo: ' + ok + ' íconos recargados' + (fail ? ', ' + fail + ' no se encontraron' : '') + '.';
@@ -1550,7 +1550,7 @@ async function del(w) {
   await sb.storage.from(BUCKET).remove([w.image_path, thumbPath(w.image_path)]);
 }
 
-/* ----- perfiles ----- */
+/* ----- profiles ----- */
 const PCOL = ['#5b3f94', '#2f6f8f', '#2e7d5b', '#b0507a', '#a8742a', '#4a4a5a'];
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const AV_MAX_KB = 90;
@@ -1637,7 +1637,7 @@ async function showProfile(uid) {
   e.style.display = list.length ? 'none' : 'block';
   if (first) window.scrollTo(0, 0);
 }
-/* ----- imágenes de perfil ----- */
+/* ----- profile images ----- */
 const BN_W = 1500, BN_H = 500, BN_MAX_KB = 350, AV_PX = 256, BIO_MAX = 160;
 const avUrl = p => sb.storage.from('avatars').getPublicUrl(p.user_id + '.webp').data.publicUrl + '?v=' + p.avatar_v;
 const bnUrl = p => sb.storage.from('banners').getPublicUrl(p.user_id + '.webp').data.publicUrl + '?v=' + p.banner_v;
@@ -1654,7 +1654,7 @@ function checkImgFile(f) {
   if (!ALLOWED_TYPES.includes(f.type)) throw new Error(T('Formato no permitido. Usa JPG, PNG, WebP o GIF.'));
   if (f.size > MAX_FILE_MB * 1024 * 1024) throw new Error('El archivo pesa más de ' + MAX_FILE_MB + ' MB.');
 }
-/* Recortador: arrastra para mover, rueda o barra para acercar. Devuelve un Blob WebP o null si se cancela. */
+/* Cropper: drag to move, wheel or bar to zoom. Returns a WebP Blob, or null if cancelled. */
 async function cropImage(src, o) {
   let bmp;
   try { bmp = await createImageBitmap(src); } catch (e) { toast(T('No se pudo leer la imagen.')); return null; }
@@ -1707,7 +1707,7 @@ async function cropImage(src, o) {
 PCOL.forEach((c, i) => $('#pfCols').append(h('label', {}, h('input', { type: 'radio', name: 'pfColor', value: String(i) }), h('span', { class: 'cdot', style: 'background:' + c }))));
 $('#navMe').onclick = () => { if (user) openProfile(user.id); };
 
-/* estado del editor: undefined = sin cambios, null = quitar, {blob,url,src} = nueva */
+/* editor state: undefined = no changes, null = remove, {blob,url,src} = new */
 let ed = {};
 const colorSel = () => +(document.querySelector('input[name=pfColor]:checked') || { value: 0 }).value;
 function paintEd() {
@@ -1760,7 +1760,7 @@ $('#edBnPick').onclick = () => $('#pfBnFile').click();
 $('#edAvPick').onclick = () => $('#pfAvFile').click();
 $('#pfBnFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) pickImage('bn', f); };
 $('#pfAvFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) pickImage('av', f); };
-/* ajustar de nuevo: usa la imagen original recién elegida, o descarga la actual */
+/* adjust again: uses the original image just picked, or downloads the current one */
 $('#edBnAdj').onclick = async () => {
   try {
     let src = ed.bn && ed.bn.src;
@@ -1806,8 +1806,8 @@ $('#pfForm').addEventListener('submit', async e => {
   btn.disabled = false;
 });
 
-/* ----- insignias de perfil ----- */
-let BADGES = null, badgeErr = ''; // id -> insignia (catálogo pequeño)
+/* ----- profile badges ----- */
+let BADGES = null, badgeErr = ''; // id -> badge (small catalog)
 const sqlHint = m => /schema cache|does not exist|relation/i.test(m || '') ? ' (¿ya ejecutaste el SQL de insignias en Supabase?)' : '';
 async function loadBadges(force) {
   if (BADGES && !force) return BADGES;
@@ -1866,7 +1866,7 @@ async function setBadge(id) {
 $('#bdNone').onclick = () => setBadge(null);
 $('#bdClose').onclick = () => $('#bdModal').classList.remove('on');
 
-/* ----- admin de insignias ----- */
+/* ----- badge admin ----- */
 const bdaUid = () => { const t = $('#bdaUid').value.trim(); return UUID_RE.test(t) ? t : $('#bdaUser').value; };
 async function loadBdAdmin() {
   if (!isAdmin) return;
@@ -1937,7 +1937,7 @@ $('#bdaFile').addEventListener('change', async ev => {
 });
 
 
-/* ----- colores del perfil (solo al entrar a ese perfil) ----- */
+/* ----- profile colors (only visible when entering that profile) ----- */
 let edTheme = { bg: null, bd: null, bt: null };
 function readableBg(hex) {
   let [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), k = 0;
@@ -1971,7 +1971,7 @@ $('#pfBdClr').onclick = () => { edTheme.bd = null; paintTheme(true); };
 $('#pfBtCol').addEventListener('input', e => { edTheme.bt = e.target.value.toLowerCase(); paintTheme(true); });
 $('#pfBtClr').onclick = () => { edTheme.bt = null; paintTheme(true); };
 
-/* ----- inicio ----- */
+/* ----- home ----- */
 (async () => {
   await loadWorks(); loadProfiles();
   route(); window.addEventListener('hashchange', route);
