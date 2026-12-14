@@ -18,8 +18,12 @@ function workSlug(w) {
 }
 function workUrl(w) {
   const url = new URL(location.href);
+  const slug = workSlug(w);
+  if (url.hostname === 'sharemyart.app' || url.hostname === 'www.sharemyart.app') {
+    return new URL('/w/' + slug + '/', url).href;
+  }
   url.search = '';
-  url.hash = 'w/' + workSlug(w);
+  url.hash = 'w/' + slug;
   return url.href;
 }
 /* acepta el uuid viejo (#w/<uuid>) o el slug nuevo; devuelve el uuid, el número o el prefijo del id */
